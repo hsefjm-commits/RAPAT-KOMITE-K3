@@ -40,7 +40,9 @@ export async function fetchAuthStatus(): Promise<AuthStatusResponse> {
   });
   const data = await parseJsonSafe<AuthStatusResponse>(res);
   if (!res.ok || !data) {
-    throw new Error("Gagal memeriksa status autentikasi server.");
+    throw new Error(
+      `Gagal memeriksa status autentikasi server (kode ${res.status}). Pastikan pembaruan terbaru sudah di-push ke GitHub dan di-redeploy.`
+    );
   }
   if (!data.authenticated) {
     sessionToken = null;
