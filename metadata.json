@@ -1,0 +1,6 @@
+{
+  "name": "Rapat P2K3 — PT. Fokus Jasa Mitra",
+  "description": "Aplikasi presentasi eksekutif Rapat P2K3 (Panitia Pembina Keselamatan dan Kesehatan Kerja) Standar AK3U PT. Fokus Jasa Mitra dengan dashboard KPI K3, PICA, analisa insiden, program safety & health, serta manajemen periode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

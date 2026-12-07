@@ -1,0 +1,2798 @@
+// =========================================================================
+// 0. LOGO GEOMETRIS 3D RESMI PT. FOKUS JASA MITRA
+// =========================================================================
+function getFjmLogoSvg(sizeClass) {
+  const cls = sizeClass || "w-full h-full";
+  return `
+    <svg viewBox="0 0 220 200" class="${cls}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo PT Fokus Jasa Mitra">
+      <defs>
+        <linearGradient id="fjmBlueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#2B3990" />
+          <stop offset="55%" stop-color="#6B79C6" />
+          <stop offset="100%" stop-color="#C8D0F4" />
+        </linearGradient>
+        <linearGradient id="fjmRedTop" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ED1C24" />
+          <stop offset="70%" stop-color="#F14249" />
+          <stop offset="100%" stop-color="#FF9EA2" />
+        </linearGradient>
+        <linearGradient id="fjmRedBottom" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#D9161E" />
+          <stop offset="65%" stop-color="#ED1C24" />
+          <stop offset="100%" stop-color="#FF9EA2" />
+        </linearGradient>
+        <linearGradient id="fjmGreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00A651" />
+          <stop offset="60%" stop-color="#19B866" />
+          <stop offset="100%" stop-color="#7EE2AE" />
+        </linearGradient>
+        <linearGradient id="fjmMetalDark" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#9CA3AF" />
+          <stop offset="40%" stop-color="#374151" />
+          <stop offset="100%" stop-color="#111827" />
+        </linearGradient>
+      </defs>
+      <polygon points="34,14 114,58 114,68 58,48" fill="url(#fjmMetalDark)" />
+      <polygon points="34,186 114,142 114,132 58,152" fill="url(#fjmMetalDark)" />
+      <polygon points="34,14 78,14 202,100 172,100 66,34" fill="url(#fjmRedTop)" />
+      <polygon points="34,186 78,186 202,100 172,100 66,166" fill="url(#fjmRedBottom)" />
+      <polygon points="104,54 172,100 104,146" fill="url(#fjmGreenGrad)" />
+      <polygon points="34,14 102,100 34,186" fill="url(#fjmBlueGrad)" />
+      <polyline points="34,14 102,100 34,186" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+      <polyline points="104,54 172,100 104,146" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" />
+    </svg>
+  `;
+}
+
+function renderBrandLogo(customLogoDataUrl, sizeClass) {
+  const cls = sizeClass || "w-full h-full";
+  if (customLogoDataUrl && customLogoDataUrl.indexOf("data:image") === 0) {
+    return `<img src="${customLogoDataUrl}" alt="Logo PT Fokus Jasa Mitra" class="${cls} object-contain rounded-lg" />`;
+  }
+  return getFjmLogoSvg(cls);
+}
+
+// =========================================================================
+// 1. MASTER DATA PRESENTASI P2K3 PT FOKUS JASA MITRA
+// =========================================================================
+const DEFAULT_PERIODS_DATA = {
+  "oktober-2026": {
+    id: "oktober-2026",
+    name: "Oktober 2026",
+    customLogo: "",
+    cover: {
+      title: "RAPAT P2K3",
+      company: "PT. FOKUS JASA MITRA",
+      tagline: "MITRA ALIH DAYA PROFESIONAL",
+      periodLabel: "PERIODE · OKTOBER 2026",
+      department: "DEPARTEMEN K3 & OPERASIONAL · STANDAR AK3U",
+      quote: "“Safety is not just a slogan, it's a way of life.”",
+      agendas: [
+        { code: "01", title: "Tindak Lanjut PICA", desc: "Corrective action atas notulensi Rapat P2K3 Periode Oktober 2026", targetSec: "sec-1" },
+        { code: "02", title: "Review KPI K3 2026", desc: "Executive summary indikator Leading & Lagging tahun berjalan", targetSec: "sec-2" },
+        { code: "03", title: "Review Case Insiden", desc: "Kronologi kejadian Oktober & analisa tren statistik kecelakaan", targetSec: "sec-3" },
+        { code: "04", title: "Safety Program", desc: "Realisasi aktivitas Safety Officer, Pengawas & dokumentasi lapangan", targetSec: "sec-4" },
+        { code: "05", title: "Health Program", desc: "Kondisi kesehatan pekerja, DCU, evaluasi fatigue & inspeksi P3K", targetSec: "sec-5" },
+        { code: "06", title: "Support Requirement", desc: "Reward, punishment, hot issue & kebutuhan dukungan manajemen", targetSec: "sec-6" }
+      ]
+    },
+    pica: {
+      subtitle: "Problem Identifications & Corrective Actions terhadap hasil notulensi Rapat P2K3 Periode Oktober 2026 — memastikan seluruh temuan ditindaklanjuti hingga status closed.",
+      mainNote: "Penguatan komitmen safety leadership di level pengawas.",
+      items: [
+        {
+          id: 1,
+          deviasi: "Penguatan komitmen safety leadership pengawas",
+          tindakan: "Pelaksanaan program Training Safety Leadership",
+          pic: "Operasional / Choirul Hamzah",
+          tglSelesai: "20/12/2026",
+          reInspeksi: "20/11/2026",
+          status: "ON PROGRES",
+          buktiFoto: "",
+          buktiCaption: "Dokumentasi pelaksanaan Training Safety Leadership Pengawas"
+        }
+      ]
+    },
+    kpi: {
+      leadingSummary: [
+        { category: "Kesehatan", value: "91%", desc: "Angka Kepatuhan Pemeriksaan Kesehatan & DCU", color: "emerald" },
+        { category: "Operasional", value: "98%", desc: "Kepatuhan inspeksi area, peralatan & PTW", color: "blue" },
+        { category: "Kepemimpinan", value: "100%", desc: "P2K3 bulanan & closing CAPA tercapai", color: "amber" }
+      ],
+      leadingPrograms: [
+        { name: "Pemenuhan Matriks Pelatihan K3", pct: 50 },
+        { name: "Safety Leadership Training (Pengawas)", pct: 0 },
+        { name: "Induksi Karyawan Baru", pct: 0 },
+        { name: "Refreshment Training Basic Safety", pct: 0 },
+        { name: "Safety Management Walkthrough", pct: 100 },
+        { name: "P2K3 Bulanan", pct: 100 },
+        { name: "General Safety Talk", pct: 0 },
+        { name: "Inspeksi Kotak P3K", pct: 92 },
+        { name: "Inspeksi Kepatuhan Izin Kerja (PTW)", pct: 100 },
+        { name: "Inspeksi Unit (Vehicle Commissioning)", pct: 100 },
+        { name: "Inspeksi Area Kerja", pct: 95 },
+        { name: "Inspeksi Peralatan Kerja", pct: 100 },
+        { name: "Pemantauan Higiene Industri", pct: 0 },
+        { name: "Promotive Health", pct: 100 },
+        { name: "Evaluasi Fatigue", pct: 100 },
+        { name: "Fatigue Check", pct: 100 },
+        { name: "Bugar Sehat", pct: 100 },
+        { name: "Daily Check Up (DCU)", pct: 91 },
+        { name: "Persentase Penyelesaian CAPA (PICA)", pct: 100 },
+        { name: "Emergency Drill", pct: 0 },
+        { name: "Safety Campaign", pct: 67 },
+        { name: "Safety Reward", pct: 83 },
+        { name: "Safety Briefing", pct: 66 },
+        { name: "BBS (Behavior Based Safety)", pct: 100 },
+        { name: "Pelaporan Near Miss", pct: 41 }
+      ],
+      laggingHighlights: [
+        { label: "TRIR", value: "0,88", target: "Di atas target < 0.5", alert: true },
+        { label: "Frequency Rate", value: "4,39", target: "Target 0", alert: true },
+        { label: "Kecelakaan Kendaraan (PDC)", value: "3", target: "Target 0", alert: true },
+        { label: "Pelanggaran Regulasi", value: "0", target: "Target 0 (Nihil)", alert: false }
+      ],
+      laggingTable: [
+        { group: "A · INSIDEN", code: "A.1", param: "Lost Time Injury Frequency Rate (LTIFR)", target: "0", actual: "0" },
+        { group: "A · INSIDEN", code: "A.2", param: "Total Recordable Injury Rate (TRIR)", target: "< 0.5", actual: "0,88" },
+        { group: "A · INSIDEN", code: "A.3", param: "Severity Rate (Tingkat Keparahan)", target: "0", actual: "19,04" },
+        { group: "A · INSIDEN", code: "A.4", param: "Frequency Rate (FR)", target: "0", actual: "4,39" },
+        { group: "A · INSIDEN", code: "A.5", param: "Kasus PAK & KAPTK", target: "0", actual: "0" },
+        { group: "B · ASET & HUKUM", code: "B.1", param: "Kejadian Kebakaran", target: "0", actual: "0" },
+        { group: "B · ASET & HUKUM", code: "B.2", param: "Tumpahan B3 (Environmental Spill)", target: "0", actual: "0" },
+        { group: "B · ASET & HUKUM", code: "B.3", param: "Pelanggaran Regulasi / Denda Pemerintah", target: "0", actual: "0" },
+        { group: "B · ASET & HUKUM", code: "B.4", param: "Premature Lost", target: "0", actual: "0" },
+        { group: "B · ASET & HUKUM", code: "B.5", param: "Kecelakaan Kendaraan (PDC)", target: "0", actual: "3" }
+      ],
+      monthlyStats: {
+        manpower: "3.789",
+        safeManhours: "7.016.400",
+        counters: [
+          { label: "FATALITY", value: 0 },
+          { label: "LOST TIME INJURY", value: 0 },
+          { label: "RESTRICTED WORK", value: 0 },
+          { label: "MEDICAL TREATMENT", value: 3 },
+          { label: "FIRST AID INJURY", value: 0 },
+          { label: "PROPERTY DAMAGE", value: 0 },
+          { label: "KEBAKARAN", value: 0 },
+          { label: "TUMPAHAN B3", value: 0 },
+          { label: "KECELAKAAN KENDARAAN", value: 3 },
+          { label: "PAK & KAPTK", value: 0 }
+        ]
+      }
+    },
+    incidents: {
+      blurMedicalPhotos: true,
+      cases: [
+        {
+          id: "inc-1",
+          date: "Rabu, 28 Oktober 2026 · 19.20 WIB",
+          victim: "Tn. M. Arif Faturahman / Tukang Sipil",
+          unit: "Pemeliharaan IA – Tenaga Sipil",
+          location: "Area SP051, Pabrik IA",
+          type: "Kecelakaan Kerja — Luka Robek Telapak Tangan Kanan",
+          chronology: "Pada hari Rabu, 28 Oktober 2026 telah terjadi insiden kecelakaan kerja [Tn. M. Arif Faturahman / Tukang Sipil] di area SP051, Pabrik IA. Insiden bermula ketika sedang pemasangan dinding Ardelon. Dalam proses tersebut, korban bertugas menahan posisi lembaran Ardelon menggunakan tangan secara langsung, sementara rekan kerjanya melakukan pengeboran dari sisi berlawanan. Saat pengeboran berlangsung, kedalaman mata bor melampaui ketebalan material sehingga menembus dan mengenai telapak tangan korban yang berada tepat di jalur titik pengeboran pada pukul 19.20 WIB. Akibat kejadian tersebut, telapak tangan kanan korban mengalami luka robek. Rekan kerja segera melaporkan ke atasan dan korban segera dievakuasi ke IGD untuk mendapatkan penanganan medis lebih lanjut.",
+          photo: "",
+          photoLabel: "Foto Kondisi Luka Telapak Tangan (IGD)",
+          xrayPhoto: "",
+          xrayLabel: "Foto Rontgen Manus (RS Petrokimia Gresik)"
+        },
+        {
+          id: "inc-2",
+          date: "Rabu, 14 Oktober 2026 · 09.00 WIB",
+          victim: "Tn. M. Khoirul Abidin",
+          unit: "Pelayanan Umum - Housekeeping",
+          location: "Area Bidang Miring Jalur Piperack Pabrik IA",
+          type: "Kecelakaan Kerja — Luka Robek Lutut Kanan",
+          chronology: "Pada Rabu, 14 Oktober 2026 telah terjadi insiden kecelakaan kerja atas nama M. Khoirul Abidin di area bidang miring jalur piperack Pabrik IA berupa tergelincir kemudian terjatuh pada pukul 09.00 WIB, akibat berpijak di atas permukaan pipa yang licin saat hendak melintas di sela pekerjaan pencabutan rumput, sehingga lutut kanannya membentur support penyangga pipa dan mengakibatkan luka robek disertai nyeri hebat pada kaki kanan. Korban melaporkan pada pengawas kemudian segera dievakuasi ke IGD untuk mendapatkan penanganan medis lebih lanjut.",
+          photo: "",
+          photoLabel: "Foto Kondisi Luka Lutut Kanan (IGD)",
+          xrayPhoto: "",
+          xrayLabel: "Foto Rontgen Knee Joint (14.10.2026)"
+        }
+      ],
+      trendMonths: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt"],
+      injuryTrends: {
+        mti: [0, 1, 0, 0, 1, 0, 1, 0, 0, 3],
+        lti: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        fai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        pd:  [1, 0, 1, 0, 0, 1, 0, 0, 1, 0],
+        summaryNotes: [
+          { title: "MTI Naik", desc: "Medical Treatment Injury dari angka 0 bulan September naik menjadi 3 di bulan Oktober." },
+          { title: "Property Damage", desc: "Property Damage tidak ada kasus di bulan Oktober (Nihil)." },
+          { title: "LTI & Fatality", desc: "Nihil (0) sepanjang Januari–Oktober 2026." },
+          { title: "First Aid Injury", desc: "Nihil (0) sepanjang tahun berjalan." }
+        ]
+      },
+      trafficTrends: {
+        luarArea: [2, 3, 2, 4, 3, 5, 7, 4, 4, 3],
+        dalamArea: [0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+        note: "Lonjakan tertinggi terjadi pada bulan Juli (7 kejadian). Kecelakaan lalu lintas di luar area mengalami penurunan pada Oktober menjadi (3 kejadian) — perlu program defensive driving."
+      }
+    },
+    safetyProgram: {
+      safetyOfficerActivities: [
+        { name: "Pelaksanaan Safety Briefing", actual: 61, target: 84 },
+        { name: "Temuan Unsafe Condition", actual: 205, target: 252 },
+        { name: "Pelaporan Near Miss", actual: 32, target: 42 },
+        { name: "Observasi Keselamatan", actual: 363, target: 420 },
+        { name: "Inspeksi Peralatan Kerja", actual: 41, target: 40 }
+      ],
+      supervisorActivities: [
+        { name: "Safety Briefing Pengawas", actual: 74, target: 132, pctText: "56%", status: "BELUM TERCAPAI" },
+        { name: "Laporan Near Miss / UC Pengawas", actual: 5, target: 66, pctText: "7,57%", status: "BELUM TERCAPAI" }
+      ],
+      supervisorNote: "Partisipasi pengawas dalam safety briefing dan pelaporan near miss masih jauh dari target. Diperlukan penguatan komitmen safety leadership di level pengawas.",
+      supervisorDocs: [
+        { id: "supdoc-1", title: "Dokumentasi Safety Briefing Pengawas #1", caption: "Pengarahan keselamatan oleh pengawas di area kerja kantor & administrasi", photo: "" },
+        { id: "supdoc-2", title: "Dokumentasi Safety Briefing Pengawas #2", caption: "Briefing pengawas sebelum aktivitas operasional (Lumpur, Kec. Gresik)", photo: "" }
+      ],
+      docs: [
+        { id: "sdoc-1", title: "Internal Training Work At Height", caption: "Pelatihan praktik bekerja di ketinggian menggunakan scaffolding & full body harness", photo: "" },
+        { id: "sdoc-2", title: "Safety Briefing Safety Officer", caption: "Sosialisasi K3 harian oleh Safety Officer di area pabrik", photo: "" },
+        { id: "sdoc-3", title: "Pengecekan Peralatan Kerja", caption: "Inspeksi kelayakan alat kerja (gerinda & pelindung) oleh Safety Officer", photo: "" },
+        { id: "sdoc-4", title: "Rapat Koordinasi K3", caption: "Evaluasi mingguan dan koordinasi bersama jajaran operasional", photo: "" }
+      ]
+    },
+    healthProgram: {
+      totalManpower: "3.786",
+      findings: [
+        { label: "HIPERURISEMIA I & II", count: 817, sub: "Asam urat tinggi (Temuan terbanyak)" },
+        { label: "HIPERTENSI II & HIGH HIPERTENSI", count: 300, sub: "Tekanan darah tinggi" },
+        { label: "HIPERGLIKEMIA I, II & HIGH", count: 159, sub: "Gula darah tinggi" },
+        { label: "HIPERCHOLESTEROLEMIA II", count: 66, sub: "Kolesterol / lemak tinggi" }
+      ],
+      referenceRanges: [
+        { param: "Uric Acid (Asam Urat)", normal: "3,5 – 7,0 mg/dL", warning: "Hipo: 2,0–3,4 mg/dL", danger: "Hiperurisemia I: 7,1–9,8 | II: 9,9–14" },
+        { param: "Cholesterol Total", normal: "40 – 200 mg/dL", warning: "Batas Atas: 201 – 260 mg/dL", danger: "Hipercholesterolemia I & II: > 260 mg/dL" },
+        { param: "Blood Pressure (Tensi)", normal: "95–129 / 41–80 mmHg", warning: "Pre: 130–139 | Hipotensi: ≤94/40", danger: "Hipertensi I: 140–159 | II: 160–179 | High: ≥180" },
+        { param: "Blood Glucose (Gula Darah)", normal: "71 – 140 mg/dL", warning: "Pre: 141–199 | Hipoglikemia: 60–70", danger: "Hiperglikemia I: 200–380 | II: 381–499 | High: ≥500" }
+      ],
+      dcuBeforeWork: {
+        totalCheck: 190,
+        fitToWork: 132,
+        fitWithNote: 58,
+        causes: [
+          { name: "Tekanan darah tinggi", count: 45 },
+          { name: "Hypercholesterolemia", count: 27 },
+          { name: "Hyperglikemia", count: 6 },
+          { name: "Hyperurisemia", count: 6 }
+        ]
+      },
+      fatigue: {
+        sampleScreening: "55.200",
+        highRiskCount: 55,
+        fatigueConfirmed: 0,
+        followUps: [
+          { name: "Cek Tekanan Darah", count: "20 pekerja" },
+          { name: "Cek Romberg Test", count: "20 pekerja" },
+          { name: "Cek Alcohol Test", count: "20 pekerja" }
+        ]
+      },
+      fitToWorkTrend: {
+        months: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt"],
+        fit: [145, 160, 152, 180, 165, 140, 138, 125, 110, 73],
+        fitNote: [210, 240, 295, 405, 310, 275, 250, 230, 215, 202],
+        highlightNote: "Oktober 2026: 73 Fit To Work & 202 Fit With Note. Puncak Fit With Note terjadi pada bulan April 2026 dengan populasi 405 pekerja."
+      },
+      docs: [
+        { id: "hdoc-1", title: "DCU Bersama Dokter Perusahaan di Plant", caption: "Pemeriksaan kesehatan berkala tensi darah, gula darah, asam urat & kolesterol di Plant", photo: "" },
+        { id: "hdoc-2", title: "DCU Bersama Dokter Perusahaan di Office", caption: "Pemeriksaan kesehatan berkala karyawan kantor bersama dokter perusahaan", photo: "" },
+        { id: "hdoc-3", title: "DCU Mandiri", caption: "Screening kesehatan mandiri pekerja di area kerja", photo: "" },
+        { id: "hdoc-4", title: "Romberg Test — Evaluasi Fatigue", caption: "Uji keseimbangan & konsentrasi untuk deteksi dini kelelahan kerja", photo: "" },
+        { id: "hdoc-5", title: "Alcohol Test — Evaluasi Fatigue", caption: "Pemeriksaan kadar alkohol pernapasan bagi operator & pengemudi", photo: "" },
+        { id: "hdoc-6", title: "Safety & Health Briefing", caption: "Penyuluhan kesehatan dan keselamatan kerja sebelum shift dimulai", photo: "" }
+      ],
+      extraDocs: [
+        { id: "hxdoc-1", title: "Bugar Sehat", caption: "Peregangan dan senam kebugaran bersama di area pabrik", photo: "" },
+        { id: "hxdoc-2", title: "DCU Sebelum Kerja", caption: "Pemeriksaan tekanan darah sebelum masuk area operasional (Maduran, Roomo, Manyar)", photo: "" },
+        { id: "hxdoc-3", title: "Inspeksi Kotak P3K (Plant)", caption: "Pengecekan kelengkapan obat & perban kotak P3K area pabrik", photo: "" },
+        { id: "hxdoc-4", title: "Inspeksi Kotak P3K (Office)", caption: "Pengecekan berkala kotak P3K area perkantoran", photo: "" },
+        { id: "hxdoc-5", title: "Poster Campaign: Bahaya Listrik", caption: "Materi Cara Kerja Aman Pekerjaan Listrik (Permenaker No. 12 Th 2015 & SNI PUIL)", photo: "" },
+        { id: "hxdoc-6", title: "Poster Campaign: Cegah ISPA di Lingkungan Kerja", caption: "Materi Edukasi Kesehatan Kerja pencegahan ISPA dengan 5 langkah", photo: "" }
+      ],
+      campaigns: [
+        { title: "BAHAYA LISTRIK — Cara Kerja Aman Pekerjaan Listrik", ref: "Permenaker No. 12 Tahun 2015 & SNI PUIL", points: "1. Matikan Aliran Listrik (De-energize) · 2. Terapkan LOTO (Lockout/Tagout) · 3. Tes Tegangan (Test Before Touch) · 4. Gunakan APD Spesialis Listrik · 5. Gunakan Peralatan Terisolasi · 6. Lingkungan Kerja Kering & Aman." },
+        { title: "CEGAH ISPA DI LINGKUNGAN KERJA", ref: "Materi Edukasi Kesehatan Kerja PT FJM", points: "1. Gunakan masker/respirator sesuai standar & terpasang rapat · 2. Cuci tangan dengan sabun sebelum makan · 3. Pastikan ventilasi sirkulasi memadai · 4. Jaga daya tahan tubuh · 5. Datang ke Faskes I bila bergejala." }
+      ]
+    },
+    support: {
+      rewards: [
+        { id: "rew-1", worker: "Hendrik Bromico & Pekerja Area Pabrik", unit: "Operasional Pabrik", reason: "Apresiasi terhadap pekerja dengan perilaku (safety action) terbaik dan kepatuhan APD lengkap selama bulan Oktober 2026.", photo: "" }
+      ],
+      punishments: "Nihil",
+      hotIssues: [
+        {
+          id: "hi-1",
+          severity: "KRITIS",
+          title: "Temuan Tekanan Darah Sistolik > 160 mmHg saat DCU & MCU",
+          desc: "Temuan tekanan darah sistolik >160 mmHg (ditemukan kasus 209/137, 222/136, 230/158, 242/147 hingga 254/150 mmHg) saat DCU sebelum kerja dan pemeriksaan kesehatan berkala. Apabila kondisi ini tetap diizinkan bekerja di ketinggian, mengoperasikan mesin produksi dan alat berat, atau mengoperasikan sarana operasional, sama dengan membiarkan potensi kecelakaan fatal terjadi. Dalam hal ini tenaga kerja wajib mengunjungi Faskes I untuk terapi rutin (Temporary Unfit To Work).",
+          photo: ""
+        },
+        {
+          id: "hi-2",
+          severity: "TINGGI",
+          title: "Rendahnya Kepatuhan Mengikuti Pemeriksaan Kesehatan Berkala",
+          desc: "Masih rendahnya kesadaran tenaga kerja untuk patuh mengikuti pemeriksaan kesehatan berkala saat kunjungan ke dalam pabrik bersama dokter perusahaan. Kegiatan ini mutlak untuk diikuti berdasarkan UU No. 1 Tahun 1970 dan Permenakertrans No. 02/Men/1980.",
+          photo: ""
+        },
+        {
+          id: "hi-3",
+          severity: "TINGGI",
+          title: "Perilaku Terburu-buru & Batas Kecepatan Kendaraan Saat Istirahat",
+          desc: "Fenomena di lapangan ditemukan tenaga kerja yang keluar area kerja saat istirahat sering terlambat untuk kembali menuju tempat kerja, sehingga tenaga kerja memacu kendaraan dengan tidak mengontrol batas laju kecepatan demi mengejar waktu masuk kerja. Faktor terburu-buru menjadi pemicu utama insiden lalu lintas.",
+          photo: ""
+        }
+      ],
+      hotIssueDocs: [
+        { id: "hidoc-1", title: "Bukti Tensimeter #1 (SYS 209 / DIA 137 mmHg)", caption: "Temuan hipertensi kritis saat pemeriksaan DCU pekerja", photo: "" },
+        { id: "hidoc-2", title: "Bukti Tensimeter #2 (SYS 230 / DIA 158 mmHg)", caption: "Temuan tekanan darah sangat tinggi saat screening pagi", photo: "" },
+        { id: "hidoc-3", title: "Bukti Tensimeter #3 (SYS 242 / DIA 147 mmHg)", caption: "Temuan tekanan darah tinggi pada pekerja operasional", photo: "" },
+        { id: "hidoc-4", title: "Bukti Tensimeter #4 (SYS 222 / DIA 136 mmHg)", caption: "Dokumentasi tensimeter digital TensiOne pekerja", photo: "" },
+        { id: "hidoc-5", title: "Pemeriksaan MCU/DCU Tenaga Kerja", caption: "Pemeriksaan vital sign dan wawancara medis oleh petugas kesehatan K3", photo: "" },
+        { id: "hidoc-6", title: "Formulir Hasil MCU (Temporary Unfit To Work)", caption: "Surat rekomendasi medis rujukan Faskes I (TD 254/150 mmHg)", photo: "" }
+      ]
+    }
+  },
+  "september-2026": {
+    id: "september-2026",
+    name: "September 2026",
+    customLogo: "",
+    cover: {
+      title: "RAPAT P2K3",
+      company: "PT. FOKUS JASA MITRA",
+      tagline: "MITRA ALIH DAYA PROFESIONAL",
+      periodLabel: "PERIODE · SEPTEMBER 2026",
+      department: "DEPARTEMEN K3 & OPERASIONAL · STANDAR AK3U",
+      quote: "“Safety is not just a slogan, it's a way of life.”",
+      agendas: [
+        { code: "01", title: "Tindak Lanjut PICA", desc: "Corrective action atas notulensi Rapat P2K3 Periode September 2026", targetSec: "sec-1" },
+        { code: "02", title: "Review KPI K3 2026", desc: "Executive summary indikator Leading & Lagging tahun berjalan", targetSec: "sec-2" },
+        { code: "03", title: "Review Case Insiden", desc: "Kronologi kejadian September & analisa tren statistik kecelakaan", targetSec: "sec-3" },
+        { code: "04", title: "Safety Program", desc: "Realisasi aktivitas Safety Officer, Pengawas & dokumentasi lapangan", targetSec: "sec-4" },
+        { code: "05", title: "Health Program", desc: "Kondisi kesehatan pekerja, DCU, evaluasi fatigue & inspeksi P3K", targetSec: "sec-5" },
+        { code: "06", title: "Support Requirement", desc: "Reward, punishment, hot issue & kebutuhan dukungan manajemen", targetSec: "sec-6" }
+      ]
+    },
+    pica: {
+      subtitle: "Problem Identifications & Corrective Actions terhadap hasil notulensi Rapat P2K3 Periode September 2026.",
+      mainNote: "Monitoring konsistensi pelaporan unsafe condition & kepatuhan APD.",
+      items: [
+        {
+          id: 1,
+          deviasi: "Penguatan komitmen safety leadership pengawas",
+          tindakan: "Penyusunan silabus & jadwal Training Safety Leadership",
+          pic: "Operasional / Choirul Hamzah",
+          tglSelesai: "20/12/2026",
+          reInspeksi: "20/11/2026",
+          status: "ON PROGRES",
+          buktiFoto: "",
+          buktiCaption: ""
+        }
+      ]
+    },
+    kpi: {
+      leadingSummary: [
+        { category: "Kesehatan", value: "93%", desc: "Angka Kepatuhan Pemeriksaan Kesehatan & DCU", color: "emerald" },
+        { category: "Operasional", value: "97%", desc: "Kepatuhan inspeksi area, peralatan & PTW", color: "blue" },
+        { category: "Kepemimpinan", value: "100%", desc: "P2K3 bulanan & closing CAPA tercapai", color: "amber" }
+      ],
+      leadingPrograms: [
+        { name: "Pemenuhan Matriks Pelatihan K3", pct: 48 },
+        { name: "Safety Leadership Training (Pengawas)", pct: 0 },
+        { name: "Induksi Karyawan Baru", pct: 100 },
+        { name: "Refreshment Training Basic Safety", pct: 80 },
+        { name: "Safety Management Walkthrough", pct: 100 },
+        { name: "P2K3 Bulanan", pct: 100 },
+        { name: "General Safety Talk", pct: 75 },
+        { name: "Inspeksi Kotak P3K", pct: 95 },
+        { name: "Inspeksi Kepatuhan Izin Kerja (PTW)", pct: 100 },
+        { name: "Inspeksi Unit (Vehicle Commissioning)", pct: 100 },
+        { name: "Inspeksi Area Kerja", pct: 94 },
+        { name: "Inspeksi Peralatan Kerja", pct: 100 },
+        { name: "Pemantauan Higiene Industri", pct: 50 },
+        { name: "Promotive Health", pct: 100 },
+        { name: "Evaluasi Fatigue", pct: 100 },
+        { name: "Fatigue Check", pct: 100 },
+        { name: "Bugar Sehat", pct: 100 },
+        { name: "Daily Check Up (DCU)", pct: 93 },
+        { name: "Persentase Penyelesaian CAPA (PICA)", pct: 100 },
+        { name: "Emergency Drill", pct: 50 },
+        { name: "Safety Campaign", pct: 80 },
+        { name: "Safety Reward", pct: 85 },
+        { name: "Safety Briefing", pct: 72 },
+        { name: "BBS (Behavior Based Safety)", pct: 100 },
+        { name: "Pelaporan Near Miss", pct: 65 }
+      ],
+      laggingHighlights: [
+        { label: "TRIR", value: "0,48", target: "Target < 0.5 (Tercapai)", alert: false },
+        { label: "Frequency Rate", value: "2,10", target: "Target 0", alert: true },
+        { label: "Kecelakaan Kendaraan (PDC)", value: "4", target: "Target 0", alert: true },
+        { label: "Pelanggaran Regulasi", value: "0", target: "Target 0 (Nihil)", alert: false }
+      ],
+      laggingTable: [
+        { group: "A · INSIDEN", code: "A.1", param: "Lost Time Injury Frequency Rate (LTIFR)", target: "0", actual: "0" },
+        { group: "A · INSIDEN", code: "A.2", param: "Total Recordable Injury Rate (TRIR)", target: "< 0.5", actual: "0,48" },
+        { group: "A · INSIDEN", code: "A.3", param: "Severity Rate (Tingkat Keparahan)", target: "0", actual: "12,50" },
+        { group: "A · INSIDEN", code: "A.4", param: "Frequency Rate (FR)", target: "0", actual: "2,10" },
+        { group: "A · INSIDEN", code: "A.5", param: "Kasus PAK & KAPTK", target: "0", actual: "0" },
+        { group: "B · ASET & HUKUM", code: "B.1", param: "Kejadian Kebakaran", target: "0", actual: "0" },
+        { group: "B · ASET & HUKUM", code: "B.2", param: "Tumpahan B3 (Environmental Spill)", target: "0", actual: "0" },
+        { group: "B · ASET & HUKUM", code: "B.3", param: "Pelanggaran Regulasi / Denda Pemerintah", target: "0", actual: "0" },
+        { group: "B · ASET & HUKUM", code: "B.4", param: "Premature Lost", target: "0", actual: "0" },
+        { group: "B · ASET & HUKUM", code: "B.5", param: "Kecelakaan Kendaraan (PDC)", target: "0", actual: "4" }
+      ],
+      monthlyStats: {
+        manpower: "3.780",
+        safeManhours: "6.320.150",
+        counters: [
+          { label: "FATALITY", value: 0 },
+          { label: "LOST TIME INJURY", value: 0 },
+          { label: "RESTRICTED WORK", value: 0 },
+          { label: "MEDICAL TREATMENT", value: 0 },
+          { label: "FIRST AID INJURY", value: 0 },
+          { label: "PROPERTY DAMAGE", value: 1 },
+          { label: "KEBAKARAN", value: 0 },
+          { label: "TUMPAHAN B3", value: 0 },
+          { label: "KECELAKAAN KENDARAAN", value: 4 },
+          { label: "PAK & KAPTK", value: 0 }
+        ]
+      }
+    },
+    incidents: {
+      blurMedicalPhotos: true,
+      cases: [],
+      trendMonths: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep"],
+      injuryTrends: {
+        mti: [0, 1, 0, 0, 1, 0, 1, 0, 0],
+        lti: [0, 0, 0, 0, 0, 0, 0, 0, 0],
+        fai: [0, 0, 0, 0, 0, 0, 0, 0, 0],
+        pd:  [1, 0, 1, 0, 0, 1, 0, 0, 1],
+        summaryNotes: [
+          { title: "Zero MTI September", desc: "Tidak terdapat kasus Medical Treatment Injury pada bulan September 2026." },
+          { title: "Property Damage", desc: "Terdapat 1 kasus kerusakan properti ringan di area operasional." },
+          { title: "LTI & Fatality", desc: "Nihil (0) sepanjang Januari–September 2026." },
+          { title: "First Aid Injury", desc: "Nihil (0) sepanjang tahun berjalan." }
+        ]
+      },
+      trafficTrends: {
+        luarArea: [2, 3, 2, 4, 3, 5, 7, 4, 4],
+        dalamArea: [0, 0, 1, 0, 0, 0, 0, 0, 0],
+        note: "Kecelakaan lalu lintas di luar area tercatat 4 kejadian pada September 2026."
+      }
+    },
+    safetyProgram: {
+      safetyOfficerActivities: [
+        { name: "Pelaksanaan Safety Briefing", actual: 68, target: 84 },
+        { name: "Temuan Unsafe Condition", actual: 220, target: 252 },
+        { name: "Pelaporan Near Miss", actual: 36, target: 42 },
+        { name: "Observasi Keselamatan", actual: 390, target: 420 },
+        { name: "Inspeksi Peralatan Kerja", actual: 42, target: 40 }
+      ],
+      supervisorActivities: [
+        { name: "Safety Briefing Pengawas", actual: 82, target: 132, pctText: "62%", status: "BELUM TERCAPAI" },
+        { name: "Laporan Near Miss / UC Pengawas", actual: 12, target: 66, pctText: "18,18%", status: "BELUM TERCAPAI" }
+      ],
+      supervisorNote: "Perlu peningkatan keaktifan pengawas dalam pelaporan Near Miss & Unsafe Condition.",
+      supervisorDocs: [
+        { id: "supdoc-s1", title: "Safety Briefing Pengawas September", caption: "Pengarahan rutin pengawas sebelum shift dimulai", photo: "" }
+      ],
+      docs: [
+        { id: "sdoc-s1", title: "Safety Briefing Area Pabrik", caption: "Pengarahan keselamatan sebelum pekerjaan rutin", photo: "" }
+      ]
+    },
+    healthProgram: {
+      totalManpower: "3.780",
+      findings: [
+        { label: "HIPERURISEMIA I & II", count: 790, sub: "Asam urat tinggi" },
+        { label: "HIPERTENSI II & HIGH HIPERTENSI", count: 285, sub: "Tekanan darah tinggi" },
+        { label: "HIPERGLIKEMIA I, II & HIGH", count: 150, sub: "Gula darah tinggi" },
+        { label: "HIPERCHOLESTEROLEMIA II", count: 62, sub: "Kolesterol tinggi" }
+      ],
+      referenceRanges: [
+        { param: "Uric Acid (Asam Urat)", normal: "3,5 – 7,0 mg/dL", warning: "Hipo: 2,0–3,4 mg/dL", danger: "Hiperurisemia I: 7,1–9,8 | II: 9,9–14" },
+        { param: "Cholesterol Total", normal: "40 – 200 mg/dL", warning: "Batas Atas: 201 – 260 mg/dL", danger: "Hipercholesterolemia I & II: > 260 mg/dL" },
+        { param: "Blood Pressure (Tensi)", normal: "95–129 / 41–80 mmHg", warning: "Pre: 130–139 | Hipotensi: ≤94/40", danger: "Hipertensi I: 140–159 | II: 160–179 | High: ≥180" },
+        { param: "Blood Glucose (Gula Darah)", normal: "71 – 140 mg/dL", warning: "Pre: 141–199 | Hipoglikemia: 60–70", danger: "Hiperglikemia I: 200–380 | II: 381–499 | High: ≥500" }
+      ],
+      dcuBeforeWork: {
+        totalCheck: 185,
+        fitToWork: 135,
+        fitWithNote: 50,
+        causes: [
+          { name: "Tekanan darah tinggi", count: 38 },
+          { name: "Hypercholesterolemia", count: 24 },
+          { name: "Hyperglikemia", count: 5 },
+          { name: "Hyperurisemia", count: 5 }
+        ]
+      },
+      fatigue: {
+        sampleScreening: "51.400",
+        highRiskCount: 48,
+        fatigueConfirmed: 0,
+        followUps: [
+          { name: "Cek Tekanan Darah", count: "18 pekerja" },
+          { name: "Cek Romberg Test", count: "18 pekerja" },
+          { name: "Cek Alcohol Test", count: "18 pekerja" }
+        ]
+      },
+      fitToWorkTrend: {
+        months: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep"],
+        fit: [145, 160, 152, 180, 165, 140, 138, 125, 110],
+        fitNote: [210, 240, 295, 405, 310, 275, 250, 230, 215],
+        highlightNote: "September 2026: 110 Fit To Work & 215 Fit With Note."
+      },
+      docs: [
+        { id: "hdoc-s1", title: "DCU Bersama Dokter Perusahaan", caption: "Monitoring berkala kesehatan pekerja", photo: "" }
+      ],
+      extraDocs: [
+        { id: "hxdoc-s1", title: "Inspeksi Kotak P3K", caption: "Pengecekan kelengkapan isi kotak P3K", photo: "" }
+      ],
+      campaigns: [
+        { title: "BAHAYA LISTRIK — Cara Kerja Aman Pekerjaan Listrik", ref: "Permenaker No. 12 Tahun 2015", points: "Matikan aliran listrik, terapkan LOTO, tes tegangan & gunakan APD listrik." }
+      ]
+    },
+    support: {
+      rewards: [
+        { id: "rew-s1", worker: "Tim Housekeeping Area IA", unit: "Pelayanan Umum", reason: "Konsistensi menjaga kebersihan jalur evakuasi & area kerja.", photo: "" }
+      ],
+      punishments: "Nihil",
+      hotIssues: [
+        {
+          id: "hi-s1",
+          severity: "TINGGI",
+          title: "Monitoring Hipertensi Pekerja Shift",
+          desc: "Pekerja dengan tekanan darah tinggi diarahkan untuk kontrol rutin ke Faskes I sebelum bekerja.",
+          photo: ""
+        }
+      ],
+      hotIssueDocs: []
+    }
+  }
+};
+
+// =========================================================================
+// 2. STATE MANAGEMENT & SAFE BASE64 SERIALIZATION
+// =========================================================================
+const STORAGE_KEY = "FJM_P2K3_AK3U_DASHBOARD_V4";
+const SECTIONS = [
+  { id: "sec-0", code: "00", label: "Cover & Agenda Rapat" },
+  { id: "sec-1", code: "01", label: "Tindak Lanjut PICA" },
+  { id: "sec-2", code: "02", label: "Review KPI K3 2026" },
+  { id: "sec-3", code: "03", label: "Review Case Insiden" },
+  { id: "sec-4", code: "04", label: "Safety Program" },
+  { id: "sec-5", code: "05", label: "Health Program" },
+  { id: "sec-6", code: "06", label: "Support Requirement" }
+];
+
+let appState = {
+  mode: "present",
+  activeSection: "sec-0",
+  activePeriodId: "oktober-2026",
+  periods: JSON.parse(JSON.stringify(DEFAULT_PERIODS_DATA))
+};
+
+let chartInstances = {};
+let pendingConfirmCallback = null;
+
+function encodeUtf8Base64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binString = "";
+  for (let i = 0; i < bytes.length; i++) {
+    binString += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binString);
+}
+
+function decodeUtf8Base64(b64) {
+  const binString = atob(b64);
+  const bytes = new Uint8Array(binString.length);
+  for (let i = 0; i < binString.length; i++) {
+    bytes[i] = binString.charCodeAt(i);
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+function loadState() {
+  try {
+    const embeddedEl = document.getElementById("embedded-p2k3-data");
+    const embeddedB64 = embeddedEl ? embeddedEl.textContent.trim() : "";
+    if (embeddedB64.length > 0) {
+      const parsedEmbedded = JSON.parse(decodeUtf8Base64(embeddedB64));
+      if (parsedEmbedded && parsedEmbedded.periods) {
+        appState = parsedEmbedded;
+        return;
+      }
+    }
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsedLocal = JSON.parse(saved);
+      if (parsedLocal && parsedLocal.periods) {
+        appState = parsedLocal;
+      }
+    }
+  } catch (e) {
+    console.warn("Memuat data default P2K3:", e);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    const statusEl = document.getElementById("auto-save-status");
+    if (statusEl) {
+      statusEl.textContent = "✓ Tersimpan Otomatis";
+      statusEl.className = "text-emerald-400 font-semibold";
+    }
+  } catch (e) {
+    const statusEl = document.getElementById("auto-save-status");
+    if (statusEl) {
+      statusEl.textContent = "⚠ Memori penuh, segera Download App";
+      statusEl.className = "text-amber-400 font-semibold";
+    }
+  }
+}
+
+function getCurrentPeriod() {
+  if (!appState.periods[appState.activePeriodId]) {
+    const keys = Object.keys(appState.periods);
+    appState.activePeriodId = keys[0];
+  }
+  return appState.periods[appState.activePeriodId];
+}
+
+function escapeHtmlText(str) {
+  if (str === null || str === undefined) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function escapeHtmlAttr(str) {
+  if (str === null || str === undefined) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function updateField(path, value, isNumber, shouldRerender) {
+  const p = getCurrentPeriod();
+  const parts = path.split(".");
+  let target = p;
+  for (let i = 0; i < parts.length - 1; i++) {
+    target = target[parts[i]];
+  }
+  const finalKey = parts[parts.length - 1];
+  target[finalKey] = isNumber ? (parseFloat(value) || 0) : value;
+  saveState();
+  if (shouldRerender) {
+    renderCurrentSection();
+  }
+}
+
+// =========================================================================
+// 3. NAVIGATION & UI CONTROLS
+// =========================================================================
+function setAppMode(mode) {
+  appState.mode = mode;
+  saveState();
+  updateHeaderControls();
+  renderCurrentSection();
+  showToast(mode === "edit" ? "Mode Edit & Sisipkan Foto Aktif" : "Mode Presentasi Aktif");
+}
+
+function updateHeaderControls() {
+  const isEdit = appState.mode === "edit";
+  const btnPresent = document.getElementById("btn-mode-present");
+  const btnEdit = document.getElementById("btn-mode-edit");
+  const banner = document.getElementById("edit-mode-banner");
+  const sideBadge = document.getElementById("sidebar-mode-badge");
+  const btnDeletePeriod = document.getElementById("btn-delete-period");
+  const headerLogo = document.getElementById("header-logo-container");
+
+  const currentP = getCurrentPeriod();
+  if (headerLogo) {
+    headerLogo.innerHTML = renderBrandLogo(currentP.customLogo, "w-full h-full");
+  }
+
+  if (isEdit) {
+    btnEdit.className = "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-amber-500 text-slate-950 shadow";
+    btnPresent.className = "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white";
+    banner.classList.remove("hidden");
+    sideBadge.textContent = "MODE EDIT";
+    sideBadge.className = "text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-slate-950";
+    if (Object.keys(appState.periods).length > 1) {
+      btnDeletePeriod.classList.remove("hidden");
+    } else {
+      btnDeletePeriod.classList.add("hidden");
+    }
+  } else {
+    btnPresent.className = "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-emerald-500 text-slate-950 shadow";
+    btnEdit.className = "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white";
+    banner.classList.add("hidden");
+    sideBadge.textContent = "PRESENTASI";
+    sideBadge.className = "text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950";
+    btnDeletePeriod.classList.add("hidden");
+  }
+
+  const selector = document.getElementById("period-selector");
+  selector.innerHTML = Object.values(appState.periods).map(function(p) {
+    return `<option value="${escapeHtmlAttr(p.id)}" ${p.id === appState.activePeriodId ? "selected" : ""} class="bg-slate-900 text-white">${escapeHtmlText(p.name)}</option>`;
+  }).join("");
+}
+
+function renderSidebar() {
+  const navList = document.getElementById("agenda-nav-list");
+  navList.innerHTML = SECTIONS.map(function(sec) {
+    const active = sec.id === appState.activeSection;
+    return `
+      <button type="button" onclick="navigateTo('${sec.id}')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition ${
+        active
+          ? "bg-emerald-900 text-white shadow-md font-bold border border-emerald-700"
+          : "text-slate-600 hover:bg-emerald-50 hover:text-emerald-950 font-medium"
+      }">
+        <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${
+          active ? "bg-amber-400 text-slate-950" : "bg-slate-100 text-slate-600"
+        }">${sec.code}</span>
+        <span class="text-xs sm:text-sm truncate flex-1">${sec.label}</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function updateFooterBar() {
+  const idx = SECTIONS.findIndex(function(s) { return s.id === appState.activeSection; });
+  const current = SECTIONS[idx];
+  document.getElementById("btn-prev-slide").disabled = idx <= 0;
+  document.getElementById("btn-next-slide").disabled = idx >= SECTIONS.length - 1;
+  document.getElementById("slide-indicator-text").textContent = `${current.code} / 06 — ${current.label}`;
+
+  document.getElementById("slide-dots").innerHTML = SECTIONS.map(function(s, i) {
+    return `<button type="button" onclick="navigateTo('${s.id}')" title="${escapeHtmlAttr(s.label)}" class="h-2 rounded-full transition-all ${
+      i === idx ? "w-6 bg-emerald-700" : "w-2 bg-slate-300 hover:bg-slate-400"
+    }"></button>`;
+  }).join("");
+}
+
+function navigateTo(sectionId) {
+  appState.activeSection = sectionId;
+  saveState();
+  renderSidebar();
+  updateFooterBar();
+  renderCurrentSection();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  closeMobileSidebar();
+}
+
+function prevSection() {
+  const idx = SECTIONS.findIndex(function(s) { return s.id === appState.activeSection; });
+  if (idx > 0) navigateTo(SECTIONS[idx - 1].id);
+}
+
+function nextSection() {
+  const idx = SECTIONS.findIndex(function(s) { return s.id === appState.activeSection; });
+  if (idx < SECTIONS.length - 1) navigateTo(SECTIONS[idx + 1].id);
+}
+
+function toggleMobileSidebar() {
+  const sidebar = document.getElementById("sidebar-nav");
+  const backdrop = document.getElementById("sidebar-backdrop");
+  const isClosed = sidebar.classList.contains("-translate-x-full");
+  if (isClosed) {
+    sidebar.classList.remove("-translate-x-full");
+    backdrop.classList.remove("hidden");
+  } else {
+    closeMobileSidebar();
+  }
+}
+
+function closeMobileSidebar() {
+  const sidebar = document.getElementById("sidebar-nav");
+  const backdrop = document.getElementById("sidebar-backdrop");
+  sidebar.classList.add("-translate-x-full");
+  backdrop.classList.add("hidden");
+}
+
+function toggleFullScreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(function() {});
+  } else {
+    document.exitFullscreen().catch(function() {});
+  }
+}
+
+function toggleExportMenu() {
+  document.getElementById("export-menu").classList.toggle("hidden");
+}
+
+document.addEventListener("click", function(e) {
+  const wrapper = document.getElementById("export-dropdown-wrapper");
+  if (wrapper && !wrapper.contains(e.target)) {
+    document.getElementById("export-menu").classList.add("hidden");
+  }
+});
+
+document.addEventListener("keydown", function(e) {
+  const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
+  if (tag === "input" || tag === "textarea" || tag === "select") return;
+  if (e.key === "ArrowRight") nextSection();
+  if (e.key === "ArrowLeft") prevSection();
+});
+
+// =========================================================================
+// 4. PERIOD MANAGEMENT (SWITCH, DUPLICATE, DELETE)
+// =========================================================================
+function switchPeriod(periodId) {
+  appState.activePeriodId = periodId;
+  saveState();
+  updateHeaderControls();
+  renderCurrentSection();
+  showToast("Menampilkan periode: " + getCurrentPeriod().name);
+}
+
+function openPeriodModal() {
+  document.getElementById("new-period-name").value = "";
+  document.getElementById("period-modal").classList.remove("hidden");
+}
+
+function closePeriodModal() {
+  document.getElementById("period-modal").classList.add("hidden");
+}
+
+function createNewPeriod() {
+  const nameInput = document.getElementById("new-period-name").value.trim();
+  if (!nameInput) {
+    showToast("Masukkan nama periode terlebih dahulu!");
+    return;
+  }
+  const slug = nameInput.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4);
+  const clone = JSON.parse(JSON.stringify(getCurrentPeriod()));
+  clone.id = slug;
+  clone.name = nameInput;
+  clone.cover.periodLabel = "PERIODE · " + nameInput.toUpperCase();
+
+  if (document.getElementById("new-period-clear-photos").checked) {
+    clone.pica.items.forEach(function(item) { item.buktiFoto = ""; });
+    clone.incidents.cases.forEach(function(c) { c.photo = ""; c.xrayPhoto = ""; });
+    if (clone.safetyProgram.supervisorDocs) {
+      clone.safetyProgram.supervisorDocs.forEach(function(d) { d.photo = ""; });
+    }
+    clone.safetyProgram.docs.forEach(function(d) { d.photo = ""; });
+    clone.healthProgram.docs.forEach(function(d) { d.photo = ""; });
+    if (clone.healthProgram.extraDocs) {
+      clone.healthProgram.extraDocs.forEach(function(d) { d.photo = ""; });
+    }
+    clone.support.rewards.forEach(function(r) { r.photo = ""; });
+    clone.support.hotIssues.forEach(function(h) { h.photo = ""; });
+    if (clone.support.hotIssueDocs) {
+      clone.support.hotIssueDocs.forEach(function(d) { d.photo = ""; });
+    }
+  }
+
+  appState.periods[slug] = clone;
+  appState.activePeriodId = slug;
+  appState.mode = "edit";
+  saveState();
+  closePeriodModal();
+  updateHeaderControls();
+  renderCurrentSection();
+  showToast("Periode baru '" + nameInput + "' siap diedit!");
+}
+
+function openDeletePeriodModal() {
+  const keys = Object.keys(appState.periods);
+  if (keys.length <= 1) return;
+  const pName = getCurrentPeriod().name;
+  openConfirmModal(
+    "Hapus Periode Rapat",
+    `Apakah Anda yakin ingin menghapus data periode "${pName}"? Tindakan ini tidak dapat dibatalkan.`,
+    function() {
+      delete appState.periods[appState.activePeriodId];
+      appState.activePeriodId = Object.keys(appState.periods)[0];
+      saveState();
+      updateHeaderControls();
+      renderCurrentSection();
+      showToast("Periode berhasil dihapus.");
+    }
+  );
+}
+
+// =========================================================================
+// 5. DOWNLOAD APP (STANDALONE HTML) & JSON BACKUP
+// =========================================================================
+function downloadStandaloneHTML() {
+  toggleExportMenu();
+  try {
+    const exportState = JSON.parse(JSON.stringify(appState));
+    exportState.mode = "present";
+    const b64Payload = encodeUtf8Base64(JSON.stringify(exportState));
+
+    const docClone = document.documentElement.cloneNode(true);
+    const embeddedScript = docClone.querySelector("#embedded-p2k3-data");
+    if (embeddedScript) {
+      embeddedScript.textContent = b64Payload;
+    }
+    const cloneContent = docClone.querySelector("#content-container");
+    if (cloneContent) cloneContent.innerHTML = "";
+
+    const finalHtml = "<!DOCTYPE html>\n" + docClone.outerHTML;
+    const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const periodSlug = getCurrentPeriod().name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    a.href = url;
+    a.download = `Dashboard-Rapat-P2K3-FJM-${periodSlug}.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
+    showToast("Aplikasi HTML mandiri berhasil diunduh!");
+  } catch (err) {
+    console.error(err);
+    showToast("Gagal mengunduh HTML. Gunakan Backup JSON sebagai alternatif.");
+  }
+}
+
+function exportJSON() {
+  toggleExportMenu();
+  const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `Backup-Data-P2K3-FJM-${getCurrentPeriod().id}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
+  showToast("File cadangan JSON berhasil diunduh.");
+}
+
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const imported = JSON.parse(e.target.result);
+      if (imported && imported.periods) {
+        appState = imported;
+        saveState();
+        updateHeaderControls();
+        renderSidebar();
+        updateFooterBar();
+        renderCurrentSection();
+        toggleExportMenu();
+        showToast("Data JSON berhasil dipulihkan!");
+      } else {
+        showToast("Format file JSON tidak valid.");
+      }
+    } catch (err) {
+      showToast("Gagal membaca file JSON.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function openResetConfirmModal() {
+  toggleExportMenu();
+  openConfirmModal(
+    "Reset ke Data Awal",
+    "Seluruh perubahan manual akan dikembalikan ke data awal PPT Oktober & September 2026. Lanjutkan?",
+    function() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = {
+        mode: "present",
+        activeSection: "sec-0",
+        activePeriodId: "oktober-2026",
+        periods: JSON.parse(JSON.stringify(DEFAULT_PERIODS_DATA))
+      };
+      saveState();
+      updateHeaderControls();
+      renderSidebar();
+      updateFooterBar();
+      renderCurrentSection();
+      showToast("Data berhasil dikembalikan ke kondisi awal.");
+    }
+  );
+}
+
+// =========================================================================
+// 6. IMAGE UPLOAD, COMPRESSION & REUSABLE GALLERY COMPONENT
+// =========================================================================
+function handleImageUpload(event, callback) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement("canvas");
+      const MAX_WIDTH = 900;
+      let width = img.width;
+      let height = img.height;
+      if (width > MAX_WIDTH) {
+        height = Math.round((height * MAX_WIDTH) / width);
+        width = MAX_WIDTH;
+      }
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, width, height);
+      const compressed = canvas.toDataURL("image/jpeg", 0.78);
+      callback(compressed);
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function uploadCustomLogo(event) {
+  handleImageUpload(event, function(dataUrl) {
+    const p = getCurrentPeriod();
+    p.customLogo = dataUrl;
+    saveState();
+    updateHeaderControls();
+    renderCurrentSection();
+    showToast("Logo perusahaan berhasil diperbarui!");
+  });
+}
+
+function resetCustomLogo() {
+  const p = getCurrentPeriod();
+  p.customLogo = "";
+  saveState();
+  updateHeaderControls();
+  renderCurrentSection();
+  showToast("Logo dikembalikan ke logo geometris resmi PT FJM.");
+}
+
+function renderPhotoGalleryGrid(opts) {
+  const items = opts.items || [];
+  const basePath = opts.basePath;
+  const isEdit = opts.isEdit;
+  const accentColor = opts.accentColor || "emerald";
+  const badgeText = opts.badgeText || "DOKUMENTASI KEGIATAN";
+  const deleteFnName = opts.deleteFnName || "";
+  const uploadFnName = opts.uploadFnName || "";
+
+  const badgeStyles = accentColor === "rose"
+    ? "bg-rose-500/20 text-rose-300 border-rose-500/30"
+    : accentColor === "teal"
+    ? "bg-teal-500/20 text-teal-300 border-teal-500/30"
+    : "bg-emerald-500/20 text-emerald-300 border-emerald-500/30";
+
+  const btnStyles = accentColor === "rose"
+    ? "bg-rose-600 hover:bg-rose-700"
+    : accentColor === "teal"
+    ? "bg-teal-700 hover:bg-teal-800"
+    : "bg-emerald-700 hover:bg-emerald-800";
+
+  return `
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      ${items.map(function(doc, idx) {
+        return `
+          <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+            <div>
+              ${doc.photo ? `
+                <div class="relative h-52 bg-slate-900 overflow-hidden group">
+                  <img src="${doc.photo}" onclick="openImageModal(this.src, '${escapeHtmlAttr(doc.title)}')" class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition duration-300" />
+                  <button type="button" onclick="openImageModal('${doc.photo}', '${escapeHtmlAttr(doc.title)}')" class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-slate-950/80 text-white text-[10px] font-bold backdrop-blur-sm opacity-90 hover:opacity-100">
+                    &#128269; Perbesar
+                  </button>
+                </div>
+              ` : `
+                <label class="h-52 bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 flex flex-col items-center justify-center p-5 text-center text-slate-300 border-b border-slate-200 ${isEdit ? "cursor-pointer hover:from-emerald-950 hover:to-slate-900 transition" : ""}">
+                  <span class="px-2.5 py-1 rounded-lg border ${badgeStyles} text-[10px] font-extrabold mb-2.5">${escapeHtmlText(badgeText)}</span>
+                  <svg class="w-9 h-9 text-emerald-400/80 mb-2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  <p class="text-xs font-extrabold text-white line-clamp-1">${escapeHtmlText(doc.title)}</p>
+                  <p class="text-[11px] text-amber-300/90 mt-1 font-semibold">${isEdit ? "Klik untuk menyisipkan foto kegiatan" : "Slot Foto Dokumentasi (Sisipkan di Mode Edit)"}</p>
+                  ${isEdit ? `<input type="file" accept="image/*" onchange="${uploadFnName}(event, ${idx})" class="hidden" />` : ""}
+                </label>
+              `}
+              <div class="p-4">
+                ${isEdit ? `
+                  <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Judul Dokumentasi</label>
+                  <input type="text" value="${escapeHtmlAttr(doc.title)}" onchange="updateField('${basePath}.${idx}.title', this.value)" class="w-full font-bold text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 mb-2 bg-white" />
+                  <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Keterangan / Caption</label>
+                  <textarea rows="2" onchange="updateField('${basePath}.${idx}.caption', this.value)" class="w-full text-xs text-slate-600 border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">${escapeHtmlText(doc.caption)}</textarea>
+                ` : `
+                  <h4 class="font-extrabold text-sm text-slate-900">${escapeHtmlText(doc.title)}</h4>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtmlText(doc.caption)}</p>
+                `}
+              </div>
+            </div>
+            ${isEdit ? `
+              <div class="px-4 pb-4 flex items-center justify-between gap-2">
+                <label class="flex-1 py-2 px-3 rounded-xl ${btnStyles} text-white text-xs font-bold text-center cursor-pointer shadow-sm transition">
+                  ${doc.photo ? "Ganti Foto" : "+ Sisipkan Foto"}
+                  <input type="file" accept="image/*" onchange="${uploadFnName}(event, ${idx})" class="hidden" />
+                </label>
+                ${doc.photo ? `
+                  <button type="button" onclick="updateField('${basePath}.${idx}.photo', '', false, true)" class="px-2.5 py-2 rounded-xl bg-amber-100 text-amber-800 hover:bg-amber-200 text-xs font-bold" title="Kosongkan Foto">Reset</button>
+                ` : ""}
+                ${deleteFnName ? `
+                  <button type="button" onclick="${deleteFnName}(${idx})" class="px-2.5 py-2 rounded-xl text-rose-600 hover:bg-rose-100 text-xs font-bold">Hapus</button>
+                ` : ""}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+// =========================================================================
+// 7. SECTION RENDERERS
+// =========================================================================
+function destroyActiveCharts() {
+  Object.values(chartInstances).forEach(function(chart) {
+    if (chart && typeof chart.destroy === "function") {
+      chart.destroy();
+    }
+  });
+  chartInstances = {};
+}
+
+function renderCurrentSection() {
+  destroyActiveCharts();
+  const container = document.getElementById("content-container");
+  const p = getCurrentPeriod();
+  const isEdit = appState.mode === "edit";
+
+  let html = "";
+  switch (appState.activeSection) {
+    case "sec-0": html = renderSection0Cover(p, isEdit); break;
+    case "sec-1": html = renderSection1Pica(p, isEdit); break;
+    case "sec-2": html = renderSection2Kpi(p, isEdit); break;
+    case "sec-3": html = renderSection3Incidents(p, isEdit); break;
+    case "sec-4": html = renderSection4SafetyProgram(p, isEdit); break;
+    case "sec-5": html = renderSection5HealthProgram(p, isEdit); break;
+    case "sec-6": html = renderSection6Support(p, isEdit); break;
+    default: html = renderSection0Cover(p, isEdit);
+  }
+
+  container.innerHTML = `<div class="slide-enter">${html}</div>`;
+  setTimeout(function() { initializeChartsForSection(appState.activeSection, p); }, 30);
+}
+
+// SLIDE 00: COVER & AGENDA RAPAT
+function renderSection0Cover(p, isEdit) {
+  return `
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-emerald-950 to-slate-900 text-white shadow-xl border border-emerald-800/70 mb-8">
+      <div class="h-2 w-full ak3u-hazard-bar"></div>
+      <div class="p-6 sm:p-10 relative">
+        <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="space-y-4 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold tracking-wider uppercase">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                ${isEdit
+                  ? `<input type="text" value="${escapeHtmlAttr(p.cover.periodLabel)}" onchange="updateField('cover.periodLabel', this.value)" class="bg-slate-900 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/50 outline-none" />`
+                  : escapeHtmlText(p.cover.periodLabel)}
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-extrabold tracking-wider uppercase">
+                P2K3 · STANDAR AK3U
+              </span>
+            </div>
+
+            <div class="flex items-center gap-4 bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-black border border-slate-700 p-2 flex items-center justify-center shrink-0 shadow-lg">
+                ${renderBrandLogo(p.customLogo, "w-full h-full")}
+              </div>
+              <div class="min-w-0 flex-1">
+                <h2 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight">${escapeHtmlText(p.cover.company)}</h2>
+                <p class="text-xs sm:text-sm font-extrabold tracking-widest text-slate-300 uppercase mt-0.5">${escapeHtmlText(p.cover.tagline || "MITRA ALIH DAYA PROFESIONAL")}</p>
+                <p class="text-xs font-bold text-emerald-400 mt-1">${escapeHtmlText(p.cover.department)}</p>
+                ${isEdit ? `
+                  <div class="mt-2 flex flex-wrap items-center gap-2">
+                    <label class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] font-bold cursor-pointer">
+                      Ganti / Upload Logo Perusahaan
+                      <input type="file" accept="image/*" onchange="uploadCustomLogo(event)" class="hidden" />
+                    </label>
+                    ${p.customLogo ? `<button type="button" onclick="resetCustomLogo()" class="text-[11px] text-amber-400 underline font-bold">Reset Logo Default</button>` : ""}
+                  </div>
+                ` : ""}
+              </div>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+              ${isEdit
+                ? `<input type="text" value="${escapeHtmlAttr(p.cover.title)}" onchange="updateField('cover.title', this.value)" class="bg-slate-900 text-white px-2 py-1 rounded border border-slate-600 w-full outline-none" />`
+                : escapeHtmlText(p.cover.title)}
+            </h1>
+
+            <p class="text-sm text-amber-300 font-semibold italic pt-2 border-t border-emerald-800/70">
+              ${isEdit
+                ? `<input type="text" value="${escapeHtmlAttr(p.cover.quote)}" onchange="updateField('cover.quote', this.value)" class="bg-slate-900 text-amber-300 px-2 py-1 rounded border border-slate-600 w-full outline-none" />`
+                : escapeHtmlText(p.cover.quote)}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 shrink-0">
+            <div class="bg-slate-950/75 backdrop-blur border border-emerald-500/30 rounded-2xl p-4">
+              <p class="text-[11px] font-bold text-slate-300 uppercase">Total Manpower</p>
+              <p class="text-2xl font-extrabold text-white mt-1">${escapeHtmlText(p.kpi.monthlyStats.manpower)}</p>
+              <p class="text-[11px] text-emerald-400 mt-0.5">Pekerja Aktif FJM</p>
+            </div>
+            <div class="bg-slate-950/75 backdrop-blur border border-emerald-500/30 rounded-2xl p-4">
+              <p class="text-[11px] font-bold text-slate-300 uppercase">Safe Manhours</p>
+              <p class="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-1">${escapeHtmlText(p.kpi.monthlyStats.safeManhours)}</p>
+              <p class="text-[11px] text-slate-300 mt-0.5">Jam Kerja Aman</p>
+            </div>
+            <div class="bg-slate-950/75 backdrop-blur border border-emerald-500/30 rounded-2xl p-4">
+              <p class="text-[11px] font-bold text-slate-300 uppercase">Fatality &amp; LTI</p>
+              <p class="text-2xl font-extrabold text-emerald-400 mt-1">0</p>
+              <p class="text-[11px] text-slate-300 mt-0.5">Nihil (Sesuai Target)</p>
+            </div>
+            <div class="bg-slate-950/75 backdrop-blur border border-amber-500/40 rounded-2xl p-4">
+              <p class="text-[11px] font-bold text-slate-300 uppercase">Monitoring PICA</p>
+              <p class="text-2xl font-extrabold text-amber-400 mt-1">${p.pica.items.length} Item</p>
+              <p class="text-[11px] text-slate-300 mt-0.5">Tindak Lanjut Rapat</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-4 flex items-center justify-between">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Ruang Lingkup Pembahasan AK3U</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Agenda Rapat P2K3 — ${escapeHtmlText(p.name)}</h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      ${p.cover.agendas.map(function(ag, idx) {
+        return `
+          <div onclick="${isEdit ? "" : `navigateTo('${ag.targetSec}')`}" class="group bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:border-emerald-600 transition-all ${isEdit ? "" : "cursor-pointer"} flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-11 h-11 rounded-2xl bg-emerald-950 group-hover:bg-emerald-700 text-amber-300 font-display font-extrabold text-lg flex items-center justify-center transition">
+                  ${escapeHtmlText(ag.code)}
+                </span>
+                <span class="text-slate-300 group-hover:text-emerald-700 font-bold text-lg transition">&#8599;</span>
+              </div>
+              ${isEdit ? `
+                <input type="text" value="${escapeHtmlAttr(ag.title)}" onchange="updateField('cover.agendas.${idx}.title', this.value)" class="w-full font-bold text-slate-900 border border-slate-300 rounded-lg px-2.5 py-1.5 text-base mb-2" />
+                <textarea rows="2" onchange="updateField('cover.agendas.${idx}.desc', this.value)" class="w-full text-xs text-slate-600 border border-slate-300 rounded-lg px-2.5 py-1.5">${escapeHtmlText(ag.desc)}</textarea>
+              ` : `
+                <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-emerald-800 transition mb-2">${escapeHtmlText(ag.title)}</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">${escapeHtmlText(ag.desc)}</p>
+              `}
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-emerald-700">
+              <span>Buka Materi ${escapeHtmlText(ag.code)}</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+// SLIDE 01: TINDAK LANJUT PICA
+function renderSection1Pica(p, isEdit) {
+  return `
+    <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-950 text-amber-300 text-xs font-extrabold mb-2">AGENDA 01 · AK3U PICA</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Tindak Lanjut PICA · Notulensi P2K3</h2>
+        <p class="text-sm text-slate-600 mt-1 max-w-3xl">${escapeHtmlText(p.pica.subtitle)}</p>
+      </div>
+      ${isEdit ? `
+        <button type="button" onclick="addPicaRow()" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm shrink-0">
+          + Tambah Item PICA
+        </button>
+      ` : ""}
+    </div>
+
+    <div class="bg-amber-50 border-l-4 border-amber-500 rounded-2xl p-4 sm:p-5 mb-6 shadow-sm">
+      <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Catatan Utama Notulensi</p>
+      ${isEdit
+        ? `<input type="text" value="${escapeHtmlAttr(p.pica.mainNote)}" onchange="updateField('pica.mainNote', this.value)" class="mt-1 w-full bg-white border border-amber-300 rounded-lg px-3 py-1.5 text-sm font-bold text-slate-900" />`
+        : `<p class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">${escapeHtmlText(p.pica.mainNote)}</p>`}
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-8">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-emerald-950 text-white text-xs uppercase tracking-wider">
+              <th class="py-3.5 px-4 font-bold w-12 text-center">No</th>
+              <th class="py-3.5 px-4 font-bold">Deviasi / Temuan</th>
+              <th class="py-3.5 px-4 font-bold">Tindakan Perbaikan</th>
+              <th class="py-3.5 px-4 font-bold">Penanggung Jawab</th>
+              <th class="py-3.5 px-4 font-bold">Tgl Selesai</th>
+              <th class="py-3.5 px-4 font-bold">Re-Inspeksi</th>
+              <th class="py-3.5 px-4 font-bold text-center">Status</th>
+              <th class="py-3.5 px-4 font-bold text-center">Bukti Perbaikan (Foto)</th>
+              ${isEdit ? `<th class="py-3.5 px-4 font-bold text-center">Aksi</th>` : ""}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-sm">
+            ${p.pica.items.map(function(item, idx) {
+              const badgeStyle = item.status === "CLOSED"
+                ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+                : item.status === "OVERDUE"
+                ? "bg-rose-100 text-rose-800 border-rose-300"
+                : "bg-amber-100 text-amber-800 border-amber-300";
+              return `
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="py-4 px-4 text-center font-extrabold text-slate-700">${idx + 1}</td>
+                  <td class="py-4 px-4 font-medium text-slate-900">
+                    ${isEdit
+                      ? `<textarea rows="2" onchange="updateField('pica.items.${idx}.deviasi', this.value)" class="w-full border border-slate-300 rounded-lg p-2 text-xs">${escapeHtmlText(item.deviasi)}</textarea>`
+                      : escapeHtmlText(item.deviasi)}
+                  </td>
+                  <td class="py-4 px-4 text-slate-700">
+                    ${isEdit
+                      ? `<textarea rows="2" onchange="updateField('pica.items.${idx}.tindakan', this.value)" class="w-full border border-slate-300 rounded-lg p-2 text-xs">${escapeHtmlText(item.tindakan)}</textarea>`
+                      : escapeHtmlText(item.tindakan)}
+                  </td>
+                  <td class="py-4 px-4 font-bold text-slate-800">
+                    ${isEdit
+                      ? `<input type="text" value="${escapeHtmlAttr(item.pic)}" onchange="updateField('pica.items.${idx}.pic', this.value)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs" />`
+                      : escapeHtmlText(item.pic)}
+                  </td>
+                  <td class="py-4 px-4 text-slate-700 whitespace-nowrap">
+                    ${isEdit
+                      ? `<input type="text" value="${escapeHtmlAttr(item.tglSelesai)}" onchange="updateField('pica.items.${idx}.tglSelesai', this.value)" class="w-28 border border-slate-300 rounded-lg px-2 py-1.5 text-xs" />`
+                      : escapeHtmlText(item.tglSelesai)}
+                  </td>
+                  <td class="py-4 px-4 text-slate-700 whitespace-nowrap">
+                    ${isEdit
+                      ? `<input type="text" value="${escapeHtmlAttr(item.reInspeksi)}" onchange="updateField('pica.items.${idx}.reInspeksi', this.value)" class="w-28 border border-slate-300 rounded-lg px-2 py-1.5 text-xs" />`
+                      : escapeHtmlText(item.reInspeksi)}
+                  </td>
+                  <td class="py-4 px-4 text-center whitespace-nowrap">
+                    ${isEdit ? `
+                      <select onchange="updateField('pica.items.${idx}.status', this.value, false, true)" class="border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold bg-white">
+                        <option value="ON PROGRES" ${item.status === "ON PROGRES" ? "selected" : ""}>ON PROGRES</option>
+                        <option value="CLOSED" ${item.status === "CLOSED" ? "selected" : ""}>CLOSED</option>
+                        <option value="OVERDUE" ${item.status === "OVERDUE" ? "selected" : ""}>OVERDUE</option>
+                      </select>
+                    ` : `
+                      <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold border ${badgeStyle}">
+                        ${escapeHtmlText(item.status)}
+                      </span>
+                    `}
+                  </td>
+                  <td class="py-4 px-4 text-center">
+                    ${item.buktiFoto ? `
+                      <div class="inline-flex flex-col items-center gap-1.5">
+                        <img src="${item.buktiFoto}" onclick="openImageModal(this.src, 'Bukti Perbaikan PICA #${idx + 1}')" class="w-24 h-16 object-cover rounded-xl border border-slate-300 cursor-pointer hover:opacity-85 shadow-sm" />
+                        ${isEdit ? `
+                          <div class="flex items-center gap-2">
+                            <label class="text-[10px] text-emerald-700 font-bold underline cursor-pointer">
+                              Ganti
+                              <input type="file" accept="image/*" onchange="uploadPicaPhoto(event, ${idx})" class="hidden" />
+                            </label>
+                            <button type="button" onclick="updateField('pica.items.${idx}.buktiFoto', '', false, true)" class="text-[10px] text-rose-600 font-bold underline">Hapus</button>
+                          </div>
+                        ` : `<span class="text-[10px] text-slate-500">Klik perbesar</span>`}
+                      </div>
+                    ` : `
+                      ${isEdit ? `
+                        <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-xs font-bold text-emerald-800 cursor-pointer transition">
+                          &#128247; Sisipkan Foto
+                          <input type="file" accept="image/*" onchange="uploadPicaPhoto(event, ${idx})" class="hidden" />
+                        </label>
+                      ` : `<span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-[11px] text-slate-500 font-medium">Belum ada foto</span>`}
+                    `}
+                  </td>
+                  ${isEdit ? `
+                    <td class="py-4 px-4 text-center">
+                      <button type="button" onclick="deletePicaRow(${idx})" class="px-2 py-1 rounded-lg text-rose-600 hover:bg-rose-50 text-xs font-bold">Hapus</button>
+                    </td>
+                  ` : ""}
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Tindak Lanjut PICA · Galeri Bukti Perbaikan</h3>
+          <p class="text-xs text-slate-500">Visualisasi dokumentasi eviden penyelesaian PICA notulensi Rapat P2K3 ${escapeHtmlText(p.name)}</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        ${p.pica.items.map(function(item, idx) {
+          return `
+            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col justify-between">
+              <div>
+                ${item.buktiFoto ? `
+                  <img src="${item.buktiFoto}" onclick="openImageModal(this.src, 'Bukti Perbaikan PICA #${idx + 1}')" class="w-full h-48 object-cover cursor-pointer hover:opacity-90" />
+                ` : `
+                  <label class="h-48 bg-gradient-to-br from-slate-900 to-emerald-950 flex flex-col items-center justify-center p-4 text-center text-slate-300 ${isEdit ? "cursor-pointer" : ""}">
+                    <span class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-extrabold mb-2">BUKTI PERBAIKAN PICA #${idx + 1}</span>
+                    <p class="text-xs font-bold text-white">${escapeHtmlText(item.deviasi)}</p>
+                    <p class="text-[11px] text-emerald-300 mt-1">${isEdit ? "Klik untuk unggah bukti foto perbaikan" : "Belum ada bukti foto diunggah"}</p>
+                    ${isEdit ? `<input type="file" accept="image/*" onchange="uploadPicaPhoto(event, ${idx})" class="hidden" />` : ""}
+                  </label>
+                `}
+                <div class="p-4">
+                  <p class="text-xs font-extrabold text-slate-900">Item #${idx + 1}: ${escapeHtmlText(item.tindakan)}</p>
+                  <p class="text-[11px] text-slate-500 mt-1">PIC: ${escapeHtmlText(item.pic)} · Status: <strong>${escapeHtmlText(item.status)}</strong></p>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function addPicaRow() {
+  const p = getCurrentPeriod();
+  p.pica.items.push({
+    id: Date.now(),
+    deviasi: "Temuan baru hasil rapat P2K3",
+    tindakan: "Rencana tindakan perbaikan",
+    pic: "Departemen Operasional / K3",
+    tglSelesai: "30/12/2026",
+    reInspeksi: "15/12/2026",
+    status: "ON PROGRES",
+    buktiFoto: "",
+    buktiCaption: ""
+  });
+  saveState();
+  renderCurrentSection();
+  showToast("Item PICA baru ditambahkan.");
+}
+
+function deletePicaRow(idx) {
+  const p = getCurrentPeriod();
+  p.pica.items.splice(idx, 1);
+  saveState();
+  renderCurrentSection();
+  showToast("Item PICA dihapus.");
+}
+
+function uploadPicaPhoto(event, idx) {
+  handleImageUpload(event, function(dataUrl) {
+    updateField(`pica.items.${idx}.buktiFoto`, dataUrl, false, true);
+    showToast("Bukti foto perbaikan PICA berhasil disisipkan.");
+  });
+}
+
+// SLIDE 02: REVIEW KPI K3 2026
+function renderSection2Kpi(p, isEdit) {
+  const hasChartJs = typeof window.Chart !== "undefined";
+  return `
+    <div class="mb-6">
+      <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-950 text-amber-300 text-xs font-extrabold mb-2">AGENDA 02 · KPI K3 2026</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Executive Summary · Indikator Leading &amp; Lagging</h2>
+      <p class="text-sm text-slate-600 mt-1">Evaluasi capaian program proaktif (Leading) dan kinerja keselamatan reaktif (Lagging) Periode ${escapeHtmlText(p.name)}.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+      ${p.kpi.leadingSummary.map(function(card, idx) {
+        const borderCls = card.color === "emerald" ? "border-t-emerald-500" : card.color === "blue" ? "border-t-blue-600" : "border-t-amber-500";
+        const textCls = card.color === "emerald" ? "text-emerald-600" : card.color === "blue" ? "text-blue-600" : "text-amber-600";
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 border-t-4 ${borderCls} shadow-sm">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Kategori ${escapeHtmlText(card.category)}</p>
+            <div class="mt-2 flex items-baseline justify-between">
+              ${isEdit
+                ? `<input type="text" value="${escapeHtmlAttr(card.value)}" onchange="updateField('kpi.leadingSummary.${idx}.value', this.value)" class="text-3xl font-extrabold ${textCls} border border-slate-300 rounded-lg px-2 py-1 w-28" />`
+                : `<span class="text-4xl font-extrabold ${textCls}">${escapeHtmlText(card.value)}</span>`}
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Leading KPI</span>
+            </div>
+            ${isEdit
+              ? `<input type="text" value="${escapeHtmlAttr(card.desc)}" onchange="updateField('kpi.leadingSummary.${idx}.desc', this.value)" class="mt-2 w-full text-xs text-slate-600 border border-slate-300 rounded-lg px-2 py-1" />`
+              : `<p class="text-xs sm:text-sm text-slate-600 mt-2 font-medium">${escapeHtmlText(card.desc)}</p>`}
+          </div>
+        `;
+      }).join("")}
+    </div>
+
+    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Capaian per Program Leading (${escapeHtmlText(p.name)})</h3>
+          <p class="text-xs text-slate-500">25 Program Keselamatan &amp; Kesehatan Kerja PT Fokus Jasa Mitra</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-600 inline-block"></span> Tercapai (&ge;90%)</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-500 inline-block"></span> Perlu Perhatian (40–89%)</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-rose-500 inline-block"></span> Belum Terlaksana (&lt;40%)</span>
+        </div>
+      </div>
+
+      ${isEdit ? `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mb-6 bg-slate-50 p-4 rounded-2xl border border-slate-200 max-h-[420px] overflow-y-auto">
+          ${p.kpi.leadingPrograms.map(function(prog, idx) {
+            return `
+              <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
+                <span class="text-xs font-semibold text-slate-700 leading-tight">${escapeHtmlText(prog.name)}</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <input type="number" min="0" max="100" value="${prog.pct}" onchange="updateField('kpi.leadingPrograms.${idx}.pct', this.value, true, true)" class="w-16 text-right font-bold text-xs border border-slate-300 rounded-lg px-2 py-1" />
+                  <span class="text-xs font-bold text-slate-500">%</span>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      ` : ""}
+
+      ${hasChartJs ? `
+        <div class="relative w-full h-[640px]">
+          <canvas id="leadingProgramsChart"></canvas>
+        </div>
+      ` : `
+        <div class="space-y-2.5">
+          ${p.kpi.leadingPrograms.map(function(prog) {
+            const barColor = prog.pct >= 90 ? "bg-emerald-600" : prog.pct >= 40 ? "bg-amber-500" : "bg-rose-500";
+            return `
+              <div class="grid grid-cols-12 items-center gap-2 text-xs">
+                <div class="col-span-5 sm:col-span-4 font-semibold text-slate-700 truncate" title="${escapeHtmlAttr(prog.name)}">${escapeHtmlText(prog.name)}</div>
+                <div class="col-span-5 sm:col-span-7 h-4 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full ${barColor} rounded-full" style="width: ${prog.pct}%"></div>
+                </div>
+                <div class="col-span-2 sm:col-span-1 text-right font-extrabold text-slate-800">${prog.pct}%</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `}
+    </div>
+
+    <div class="mb-4">
+      <h3 class="text-lg font-extrabold text-slate-900">Executive Summary · KPI Lagging (Insiden, Aset &amp; Hukum)</h3>
+      <p class="text-xs text-slate-500">Sorotan indikator reaktif dan matriks pencapaian target K3</p>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      ${p.kpi.laggingHighlights.map(function(hl, idx) {
+        return `
+          <div class="rounded-2xl p-5 border ${hl.alert ? "bg-rose-50/70 border-rose-200" : "bg-emerald-50/70 border-emerald-200"} shadow-sm">
+            <p class="text-xs font-extrabold uppercase tracking-wider ${hl.alert ? "text-rose-700" : "text-emerald-700"}">${escapeHtmlText(hl.label)}</p>
+            ${isEdit
+              ? `<input type="text" value="${escapeHtmlAttr(hl.value)}" onchange="updateField('kpi.laggingHighlights.${idx}.value', this.value)" class="mt-2 w-full text-2xl font-extrabold border border-slate-300 rounded-lg px-2 py-1 bg-white" />`
+              : `<p class="text-3xl font-extrabold mt-2 ${hl.alert ? "text-rose-600" : "text-emerald-600"}">${escapeHtmlText(hl.value)}</p>`}
+            <p class="text-xs font-semibold text-slate-600 mt-1">${escapeHtmlText(hl.target)}</p>
+          </div>
+        `;
+      }).join("")}
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-8">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-emerald-950 text-white text-xs uppercase tracking-wider">
+              <th class="py-3 px-4 font-bold">Kategori</th>
+              <th class="py-3 px-4 font-bold w-20">Kode</th>
+              <th class="py-3 px-4 font-bold">Parameter KPI Lagging</th>
+              <th class="py-3 px-4 font-bold text-center">Target</th>
+              <th class="py-3 px-4 font-bold text-center">Pencapaian</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-sm">
+            ${p.kpi.laggingTable.map(function(row, idx) {
+              const isZero = row.actual === "0" || row.actual === 0;
+              return `
+                <tr class="hover:bg-slate-50">
+                  <td class="py-3 px-4 text-xs font-extrabold text-slate-500">${escapeHtmlText(row.group)}</td>
+                  <td class="py-3 px-4 font-bold text-emerald-700">${escapeHtmlText(row.code)}</td>
+                  <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtmlText(row.param)}</td>
+                  <td class="py-3 px-4 text-center font-bold text-slate-700">
+                    ${isEdit
+                      ? `<input type="text" value="${escapeHtmlAttr(row.target)}" onchange="updateField('kpi.laggingTable.${idx}.target', this.value)" class="w-20 text-center border border-slate-300 rounded px-1.5 py-1 text-xs" />`
+                      : escapeHtmlText(row.target)}
+                  </td>
+                  <td class="py-3 px-4 text-center">
+                    ${isEdit
+                      ? `<input type="text" value="${escapeHtmlAttr(row.actual)}" onchange="updateField('kpi.laggingTable.${idx}.actual', this.value, false, true)" class="w-20 text-center font-extrabold border border-slate-300 rounded px-1.5 py-1 text-xs" />`
+                      : `<span class="inline-flex px-3 py-0.5 rounded-full text-xs font-extrabold ${
+                          isZero ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
+                        }">${escapeHtmlText(row.actual)}</span>`}
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bg-gradient-to-br from-slate-950 via-emerald-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-lg border border-emerald-800/70">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-emerald-800/60">
+        <div>
+          <h3 class="text-xl font-extrabold">Statistik Keselamatan Bulan ${escapeHtmlText(p.name)}</h3>
+          <p class="text-xs text-slate-300 mt-1">Hijau = nihil (sesuai target), Merah = terdapat kejadian aktual bulan berjalan</p>
+        </div>
+        <div class="flex flex-wrap gap-4">
+          <div class="bg-slate-950/70 px-4 py-2.5 rounded-2xl border border-emerald-700/50">
+            <span class="text-[10px] font-bold uppercase text-slate-400 block">Total Manpower</span>
+            ${isEdit
+              ? `<input type="text" value="${escapeHtmlAttr(p.kpi.monthlyStats.manpower)}" onchange="updateField('kpi.monthlyStats.manpower', this.value)" class="text-lg font-extrabold text-white bg-slate-900 border border-slate-600 rounded px-2 py-0.5 w-28 mt-0.5" />`
+              : `<span class="text-xl font-extrabold text-white">${escapeHtmlText(p.kpi.monthlyStats.manpower)}</span>`}
+          </div>
+          <div class="bg-slate-950/70 px-4 py-2.5 rounded-2xl border border-emerald-700/50">
+            <span class="text-[10px] font-bold uppercase text-slate-400 block">Safe Manhours</span>
+            ${isEdit
+              ? `<input type="text" value="${escapeHtmlAttr(p.kpi.monthlyStats.safeManhours)}" onchange="updateField('kpi.monthlyStats.safeManhours', this.value)" class="text-lg font-extrabold text-emerald-400 bg-slate-900 border border-slate-600 rounded px-2 py-0.5 w-36 mt-0.5" />`
+              : `<span class="text-xl font-extrabold text-emerald-400">${escapeHtmlText(p.kpi.monthlyStats.safeManhours)}</span>`}
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3.5 mt-6">
+        ${p.kpi.monthlyStats.counters.map(function(cnt, idx) {
+          const zero = Number(cnt.value) === 0;
+          return `
+            <div class="rounded-2xl p-4 border text-center transition ${
+              zero
+                ? "bg-emerald-950/60 border-emerald-500/40"
+                : "bg-rose-950/70 border-rose-500/60"
+            }">
+              ${isEdit
+                ? `<input type="number" min="0" value="${cnt.value}" onchange="updateField('kpi.monthlyStats.counters.${idx}.value', this.value, true, true)" class="w-16 text-center text-2xl font-extrabold bg-slate-900 text-white border border-slate-600 rounded-lg py-1" />`
+                : `<p class="text-3xl font-extrabold ${zero ? "text-emerald-400" : "text-rose-400"}">${cnt.value}</p>`}
+              <p class="text-[11px] font-extrabold tracking-wider text-slate-200 mt-1.5">${escapeHtmlText(cnt.label)}</p>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  `;
+}
+
+// SLIDE 03: REVIEW CASE INSIDEN & TREN STATISTIK
+function toggleBlurMedical() {
+  const p = getCurrentPeriod();
+  p.incidents.blurMedicalPhotos = !p.incidents.blurMedicalPhotos;
+  saveState();
+  renderCurrentSection();
+  showToast(p.incidents.blurMedicalPhotos ? "Sensor/Blur foto medis diaktifkan." : "Foto medis ditampilkan penuh.");
+}
+
+function renderSection3Incidents(p, isEdit) {
+  const hasChartJs = typeof window.Chart !== "undefined";
+  const blurClass = p.incidents.blurMedicalPhotos ? "blur-md hover:blur-none transition duration-300" : "";
+  return `
+    <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-950 text-amber-300 text-xs font-extrabold mb-2">AGENDA 03 · CASE INSIDEN</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Review Case Insiden &amp; Analisa Tren 2026</h2>
+        <p class="text-sm text-slate-600 mt-1">Kronologi kejadian kecelakaan bulan ${escapeHtmlText(p.name)} beserta analisa tren statistik sebagai pembelajaran (lesson learned).</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button type="button" onclick="toggleBlurMedical()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-extrabold text-slate-800 shadow-sm">
+          ${p.incidents.blurMedicalPhotos ? "&#128065; Buka Sensor Foto Medis" : "&#128584; Sensor/Blur Foto Medis"}
+        </button>
+        ${isEdit ? `
+          <button type="button" onclick="addIncidentCase()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm">
+            + Tambah Case Insiden
+          </button>
+        ` : ""}
+      </div>
+    </div>
+
+    <div class="space-y-6 mb-8">
+      ${p.incidents.cases.length === 0 ? `
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-8 text-center">
+          <h3 class="text-lg font-extrabold text-emerald-900">Nihil Case Insiden Kecelakaan Kerja pada Periode ${escapeHtmlText(p.name)}</h3>
+          <p class="text-xs text-emerald-700 mt-1">Pertahankan kepatuhan SOP, JSA, dan penggunaan APD lengkap di seluruh area kerja.</p>
+        </div>
+      ` : p.incidents.cases.map(function(inc, idx) {
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 border-l-4 border-l-rose-600 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col xl:flex-row gap-6">
+              <div class="flex-1 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">CASE #${idx + 1}</span>
+                    ${isEdit
+                      ? `<input type="text" value="${escapeHtmlAttr(inc.type)}" onchange="updateField('incidents.cases.${idx}.type', this.value)" class="font-bold text-sm border border-slate-300 rounded-lg px-2.5 py-1" />`
+                      : `<span class="text-base font-extrabold text-slate-900">${escapeHtmlText(inc.type)}</span>`}
+                  </div>
+                  ${isEdit ? `
+                    <button type="button" onclick="deleteIncidentCase(${idx})" class="text-xs text-rose-600 hover:underline font-bold">Hapus Case</button>
+                  ` : ""}
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs">
+                  <div>
+                    <span class="text-slate-400 font-bold block">Waktu Kejadian</span>
+                    ${isEdit
+                      ? `<input type="text" value="${escapeHtmlAttr(inc.date)}" onchange="updateField('incidents.cases.${idx}.date', this.value)" class="w-full mt-0.5 border border-slate-300 rounded px-2 py-1 font-bold" />`
+                      : `<span class="font-bold text-slate-800">${escapeHtmlText(inc.date)}</span>`}
+                  </div>
+                  <div>
+                    <span class="text-slate-400 font-bold block">Korban &amp; Unit Kerja</span>
+                    ${isEdit
+                      ? `<input type="text" value="${escapeHtmlAttr(inc.victim)}" onchange="updateField('incidents.cases.${idx}.victim', this.value)" class="w-full mt-0.5 border border-slate-300 rounded px-2 py-1 font-bold" />`
+                      : `<span class="font-bold text-slate-800">${escapeHtmlText(inc.victim)} (${escapeHtmlText(inc.unit)})</span>`}
+                  </div>
+                  <div>
+                    <span class="text-slate-400 font-bold block">Lokasi Kejadian</span>
+                    ${isEdit
+                      ? `<input type="text" value="${escapeHtmlAttr(inc.location)}" onchange="updateField('incidents.cases.${idx}.location', this.value)" class="w-full mt-0.5 border border-slate-300 rounded px-2 py-1 font-bold" />`
+                      : `<span class="font-bold text-slate-800">${escapeHtmlText(inc.location)}</span>`}
+                  </div>
+                </div>
+
+                <div>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1">Kronologi Kejadian &amp; Penanganan Medis</p>
+                  ${isEdit
+                    ? `<textarea rows="5" onchange="updateField('incidents.cases.${idx}.chronology', this.value)" class="w-full border border-slate-300 rounded-xl p-3 text-sm text-slate-700">${escapeHtmlText(inc.chronology)}</textarea>`
+                    : `<p class="text-sm text-slate-700 leading-relaxed text-justify">${escapeHtmlText(inc.chronology)}</p>`}
+                </div>
+              </div>
+
+              <div class="xl:w-[440px] shrink-0 grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-slate-50 rounded-2xl p-3.5 border border-slate-200">
+                <div class="flex flex-col justify-between bg-white rounded-xl p-2.5 border border-slate-200">
+                  <div>
+                    <p class="text-[11px] font-extrabold text-rose-700 mb-1.5 truncate">${escapeHtmlText(inc.photoLabel || "Foto Kondisi Luka / Lokasi")}</p>
+                    ${inc.photo ? `
+                      <div class="overflow-hidden rounded-lg border border-slate-300 bg-slate-900">
+                        <img src="${inc.photo}" onclick="openImageModal(this.src, '${escapeHtmlAttr(inc.photoLabel || inc.type)}')" class="w-full h-36 object-cover cursor-pointer ${blurClass}" />
+                      </div>
+                    ` : `
+                      <div class="h-36 rounded-lg border-2 border-dashed border-slate-300 flex flex-col items-center justify-center text-center p-2 text-slate-400">
+                        <span class="text-[11px] font-bold">Slot Foto Luka / TKP</span>
+                        <span class="text-[10px] mt-0.5">Upload di Mode Edit</span>
+                      </div>
+                    `}
+                  </div>
+                  ${isEdit ? `
+                    <div class="mt-2 flex items-center gap-1">
+                      <label class="flex-1 py-1.5 px-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold text-center cursor-pointer">
+                        ${inc.photo ? "Ganti Foto" : "+ Sisipkan Foto"}
+                        <input type="file" accept="image/*" onchange="uploadIncidentPhoto(event, ${idx}, 'photo')" class="hidden" />
+                      </label>
+                      ${inc.photo ? `<button type="button" onclick="updateField('incidents.cases.${idx}.photo', '', false, true)" class="px-2 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-bold">Hapus</button>` : ""}
+                    </div>
+                  ` : ""}
+                </div>
+
+                <div class="flex flex-col justify-between bg-white rounded-xl p-2.5 border border-slate-200">
+                  <div>
+                    <p class="text-[11px] font-extrabold text-slate-800 mb-1.5 truncate">${escapeHtmlText(inc.xrayLabel || "Foto Rontgen / X-Ray")}</p>
+                    ${inc.xrayPhoto ? `
+                      <div class="overflow-hidden rounded-lg border border-slate-300 bg-black">
+                        <img src="${inc.xrayPhoto}" onclick="openImageModal(this.src, '${escapeHtmlAttr(inc.xrayLabel || "Rontgen Medis")}')" class="w-full h-36 object-cover cursor-pointer hover:opacity-90" />
+                      </div>
+                    ` : `
+                      <div class="h-36 rounded-lg border-2 border-dashed border-slate-300 flex flex-col items-center justify-center text-center p-2 text-slate-400">
+                        <span class="text-[11px] font-bold">Slot Rontgen / Eviden 2</span>
+                        <span class="text-[10px] mt-0.5">Upload di Mode Edit</span>
+                      </div>
+                    `}
+                  </div>
+                  ${isEdit ? `
+                    <div class="mt-2 flex items-center gap-1">
+                      <label class="flex-1 py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold text-center cursor-pointer">
+                        ${inc.xrayPhoto ? "Ganti X-Ray" : "+ Sisipkan X-Ray"}
+                        <input type="file" accept="image/*" onchange="uploadIncidentPhoto(event, ${idx}, 'xrayPhoto')" class="hidden" />
+                      </label>
+                      ${inc.xrayPhoto ? `<button type="button" onclick="updateField('incidents.cases.${idx}.xrayPhoto', '', false, true)" class="px-2 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-bold">Hapus</button>` : ""}
+                    </div>
+                  ` : ""}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <h3 class="text-lg font-extrabold text-slate-900">Statistik Tren Kecelakaan — Injury 2026</h3>
+        <p class="text-xs text-slate-500 mb-4">Perbandingan MTI, LTI, FAI &amp; Property Damage per bulan</p>
+        ${hasChartJs ? `
+          <div class="h-64 w-full mb-5"><canvas id="injuryTrendChart"></canvas></div>
+        ` : `
+          <div class="p-4 bg-slate-50 rounded-xl text-xs text-slate-700 mb-4">
+            Data MTI per bulan (${p.incidents.trendMonths.join(", ")}): <strong>${p.incidents.injuryTrends.mti.join(" - ")}</strong>
+          </div>
+        `}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${p.incidents.injuryTrends.summaryNotes.map(function(note, idx) {
+            return `
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+                <p class="text-xs font-extrabold text-emerald-900">${escapeHtmlText(note.title)}</p>
+                ${isEdit
+                  ? `<textarea rows="2" onchange="updateField('incidents.injuryTrends.summaryNotes.${idx}.desc', this.value)" class="mt-1 w-full text-[11px] border border-slate-300 rounded p-1">${escapeHtmlText(note.desc)}</textarea>`
+                  : `<p class="text-[11px] text-slate-600 mt-1">${escapeHtmlText(note.desc)}</p>`}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Statistik Tren Kecelakaan Lalu Lintas 2026</h3>
+          <p class="text-xs text-slate-500 mb-4">Kecelakaan Lalu Lintas Luar Area vs Dalam Area Pabrik</p>
+          ${hasChartJs ? `
+            <div class="h-64 w-full mb-5"><canvas id="trafficTrendChart"></canvas></div>
+          ` : `
+            <div class="p-4 bg-slate-50 rounded-xl text-xs text-slate-700 mb-4">
+              Laka Lantas Luar Area (${p.incidents.trendMonths.join(", ")}): <strong>${p.incidents.trafficTrends.luarArea.join(" - ")}</strong>
+            </div>
+          `}
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+          <p class="text-xs font-extrabold text-amber-800 uppercase">Analisa &amp; Rekomendasi</p>
+          ${isEdit
+            ? `<textarea rows="2" onchange="updateField('incidents.trafficTrends.note', this.value)" class="mt-1 w-full text-xs border border-amber-300 rounded p-1.5 bg-white">${escapeHtmlText(p.incidents.trafficTrends.note)}</textarea>`
+            : `<p class="text-xs sm:text-sm text-slate-800 mt-1 font-medium">${escapeHtmlText(p.incidents.trafficTrends.note)}</p>`}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function addIncidentCase() {
+  const p = getCurrentPeriod();
+  p.incidents.cases.push({
+    id: "inc-" + Date.now(),
+    date: "Tanggal & Jam Kejadian",
+    victim: "Nama Pekerja / Jabatan",
+    unit: "Departemen / Unit Kerja",
+    location: "Lokasi Area Kejadian",
+    type: "Klasifikasi Insiden (MTI / FAI / PD)",
+    chronology: "Tuliskan kronologi lengkap kejadian, penyebab langsung, dan tindakan penanganan medis/evakuasi...",
+    photo: "",
+    photoLabel: "Foto Kondisi Luka / Lokasi",
+    xrayPhoto: "",
+    xrayLabel: "Foto Rontgen / Eviden Pendukung"
+  });
+  saveState();
+  renderCurrentSection();
+  showToast("Case insiden baru ditambahkan.");
+}
+
+function deleteIncidentCase(idx) {
+  const p = getCurrentPeriod();
+  p.incidents.cases.splice(idx, 1);
+  saveState();
+  renderCurrentSection();
+  showToast("Case insiden dihapus.");
+}
+
+function uploadIncidentPhoto(event, idx, fieldKey) {
+  const key = fieldKey || "photo";
+  handleImageUpload(event, function(dataUrl) {
+    updateField(`incidents.cases.${idx}.${key}`, dataUrl, false, true);
+    showToast("Foto dokumentasi insiden berhasil disisipkan.");
+  });
+}
+
+// SLIDE 04: SAFETY PROGRAM
+function renderSection4SafetyProgram(p, isEdit) {
+  const supDocs = p.safetyProgram.supervisorDocs || [];
+  return `
+    <div class="mb-6">
+      <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-950 text-amber-300 text-xs font-extrabold mb-2">AGENDA 04 · SAFETY PROGRAM</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Safety Program — Realisasi &amp; Dokumentasi</h2>
+      <p class="text-sm text-slate-600 mt-1">Realisasi aktivitas Safety Officer &amp; Pengawas FJM serta dokumentasi kegiatan keselamatan di lapangan.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <h3 class="text-lg font-extrabold text-slate-900 mb-1">Pelaporan Safety Officer FJM</h3>
+        <p class="text-xs text-slate-500 mb-4">Perbandingan Capaian Aktual vs Target Bulanan</p>
+
+        <div class="space-y-4">
+          ${p.safetyProgram.safetyOfficerActivities.map(function(act, idx) {
+            const pct = act.target > 0 ? Math.min(100, Math.round((act.actual / act.target) * 100)) : 0;
+            const achieved = act.actual >= act.target;
+            return `
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-slate-800">${escapeHtmlText(act.name)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
+                    achieved ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"
+                  }">${achieved ? "TERCAPAI" : "BELUM TERCAPAI"}</span>
+                </div>
+                <div class="flex items-center justify-between text-xs text-slate-600 mb-2">
+                  ${isEdit ? `
+                    <div class="flex items-center gap-1.5">
+                      <span>Aktual:</span>
+                      <input type="number" value="${act.actual}" onchange="updateField('safetyProgram.safetyOfficerActivities.${idx}.actual', this.value, true, true)" class="w-16 border border-slate-300 rounded px-1.5 py-0.5 font-bold bg-white" />
+                      <span>/ Target:</span>
+                      <input type="number" value="${act.target}" onchange="updateField('safetyProgram.safetyOfficerActivities.${idx}.target', this.value, true, true)" class="w-16 border border-slate-300 rounded px-1.5 py-0.5 font-bold bg-white" />
+                    </div>
+                  ` : `
+                    <span>Capaian: <strong class="text-slate-900">${act.actual}</strong> / ${act.target}</span>
+                  `}
+                  <span class="font-extrabold ${achieved ? "text-emerald-600" : "text-amber-600"}">${pct}%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full ${achieved ? "bg-emerald-600" : "bg-amber-500"}" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900 mb-1">Pelaporan Pengawas FJM — ${escapeHtmlText(p.name)}</h3>
+          <p class="text-xs text-slate-500 mb-4">Keterlibatan Pengawas dalam Safety Briefing &amp; Pelaporan Near Miss/UC</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+            ${p.safetyProgram.supervisorActivities.map(function(sup, idx) {
+              const pct = sup.target > 0 ? Math.min(100, Math.round((sup.actual / sup.target) * 100)) : 0;
+              return `
+                <div class="rounded-2xl p-5 border border-rose-200 bg-rose-50/50">
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-slate-600">${escapeHtmlText(sup.name)}</p>
+                  <div class="mt-2 flex items-baseline gap-1.5">
+                    ${isEdit ? `
+                      <input type="number" value="${sup.actual}" onchange="updateField('safetyProgram.supervisorActivities.${idx}.actual', this.value, true, true)" class="w-16 text-xl font-extrabold border border-slate-300 rounded px-1.5 py-0.5 bg-white" />
+                      <span class="text-sm font-bold">/</span>
+                      <input type="number" value="${sup.target}" onchange="updateField('safetyProgram.supervisorActivities.${idx}.target', this.value, true, true)" class="w-16 text-xl font-extrabold border border-slate-300 rounded px-1.5 py-0.5 bg-white" />
+                    ` : `
+                      <span class="text-3xl font-extrabold text-slate-900">${sup.actual}</span>
+                      <span class="text-base font-bold text-slate-500">/ ${sup.target}</span>
+                    `}
+                  </div>
+                  <div class="mt-2 flex items-center justify-between">
+                    ${isEdit
+                      ? `<input type="text" value="${escapeHtmlAttr(sup.pctText)}" onchange="updateField('safetyProgram.supervisorActivities.${idx}.pctText', this.value)" class="w-20 text-xs font-extrabold border border-slate-300 rounded px-1.5 py-0.5 bg-white" />`
+                      : `<span class="text-sm font-extrabold text-rose-600">${escapeHtmlText(sup.pctText)}</span>`}
+                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">${escapeHtmlText(sup.status)}</span>
+                  </div>
+                  <div class="w-full h-2 bg-rose-100 rounded-full overflow-hidden mt-2.5">
+                    <div class="h-full bg-rose-500 rounded-full" style="width: ${pct}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="bg-emerald-950 text-white rounded-2xl p-4 border border-emerald-800">
+          <p class="text-xs font-extrabold text-amber-400 uppercase tracking-wider mb-1">Catatan Evaluasi Pengawas</p>
+          ${isEdit
+            ? `<textarea rows="2" onchange="updateField('safetyProgram.supervisorNote', this.value)" class="w-full bg-slate-900 text-slate-200 border border-slate-700 rounded-lg p-2 text-xs">${escapeHtmlText(p.safetyProgram.supervisorNote)}</textarea>`
+            : `<p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${escapeHtmlText(p.safetyProgram.supervisorNote)}</p>`}
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm mb-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600">Slide 22 · Realisasi Aktivitas Pengawas</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Dokumentasi Safety Briefing Pengawas</h3>
+          <p class="text-xs text-slate-500">Sisipkan foto pelaksanaan Safety Briefing oleh jajaran Pengawas FJM.</p>
+        </div>
+        ${isEdit ? `
+          <button type="button" onclick="addSupervisorDoc()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">
+            + Tambah Slot Foto Briefing
+          </button>
+        ` : ""}
+      </div>
+      ${renderPhotoGalleryGrid({
+        items: supDocs,
+        basePath: "safetyProgram.supervisorDocs",
+        isEdit: isEdit,
+        accentColor: "emerald",
+        badgeText: "SAFETY BRIEFING PENGAWAS",
+        deleteFnName: "deleteSupervisorDoc",
+        uploadFnName: "uploadSupervisorDocPhoto"
+      })}
+    </div>
+
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Slide 23 · Safety Program</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Dokumentasi Kegiatan Safety (Training, Briefing, Pengecekan Alat &amp; Rakor)</h3>
+          <p class="text-xs text-slate-500">Klik foto untuk memperbesar. Gunakan Mode Edit &amp; Foto untuk menyisipkan atau menambah foto kegiatan.</p>
+        </div>
+        ${isEdit ? `
+          <button type="button" onclick="addSafetyDoc()" class="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">
+            + Tambah Slot Dokumentasi Safety
+          </button>
+        ` : ""}
+      </div>
+      ${renderPhotoGalleryGrid({
+        items: p.safetyProgram.docs,
+        basePath: "safetyProgram.docs",
+        isEdit: isEdit,
+        accentColor: "emerald",
+        badgeText: "DOKUMENTASI SAFETY",
+        deleteFnName: "deleteSafetyDoc",
+        uploadFnName: "uploadSafetyDocPhoto"
+      })}
+    </div>
+  `;
+}
+
+function addSupervisorDoc() {
+  const p = getCurrentPeriod();
+  if (!p.safetyProgram.supervisorDocs) p.safetyProgram.supervisorDocs = [];
+  p.safetyProgram.supervisorDocs.push({
+    id: "supdoc-" + Date.now(),
+    title: "Dokumentasi Safety Briefing Pengawas",
+    caption: "Keterangan waktu dan lokasi safety briefing pengawas",
+    photo: ""
+  });
+  saveState();
+  renderCurrentSection();
+}
+
+function deleteSupervisorDoc(idx) {
+  const p = getCurrentPeriod();
+  p.safetyProgram.supervisorDocs.splice(idx, 1);
+  saveState();
+  renderCurrentSection();
+}
+
+function uploadSupervisorDocPhoto(event, idx) {
+  handleImageUpload(event, function(dataUrl) {
+    updateField(`safetyProgram.supervisorDocs.${idx}.photo`, dataUrl, false, true);
+    showToast("Foto Safety Briefing Pengawas berhasil disisipkan.");
+  });
+}
+
+function addSafetyDoc() {
+  const p = getCurrentPeriod();
+  p.safetyProgram.docs.push({
+    id: "sdoc-" + Date.now(),
+    title: "Kegiatan Safety Lapangan Baru",
+    caption: "Keterangan waktu, lokasi, dan peserta kegiatan",
+    photo: ""
+  });
+  saveState();
+  renderCurrentSection();
+}
+
+function deleteSafetyDoc(idx) {
+  const p = getCurrentPeriod();
+  p.safetyProgram.docs.splice(idx, 1);
+  saveState();
+  renderCurrentSection();
+}
+
+function uploadSafetyDocPhoto(event, idx) {
+  handleImageUpload(event, function(dataUrl) {
+    updateField(`safetyProgram.docs.${idx}.photo`, dataUrl, false, true);
+    showToast("Foto dokumentasi Safety berhasil disisipkan.");
+  });
+}
+
+// SLIDE 05: HEALTH PROGRAM
+function renderSection5HealthProgram(p, isEdit) {
+  const hasChartJs = typeof window.Chart !== "undefined";
+  const extraDocs = p.healthProgram.extraDocs || [];
+  return `
+    <div class="mb-6">
+      <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-950 text-amber-300 text-xs font-extrabold mb-2">AGENDA 05 · HEALTH PROGRAM</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Health Program — Occupational Health &amp; Fatigue</h2>
+      <p class="text-sm text-slate-600 mt-1">Profil kondisi kesehatan pekerja (${escapeHtmlText(p.healthProgram.totalManpower)} Manpower FJM), DCU sebelum kerja, evaluasi fatigue &amp; inspeksi P3K.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      ${p.healthProgram.findings.map(function(f, idx) {
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 border-t-4 border-t-teal-600 shadow-sm">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">${escapeHtmlText(f.label)}</p>
+            ${isEdit
+              ? `<input type="number" value="${f.count}" onchange="updateField('healthProgram.findings.${idx}.count', this.value, true)" class="mt-2 w-28 text-2xl font-extrabold border border-slate-300 rounded-lg px-2 py-1" />`
+              : `<p class="text-3xl font-extrabold text-slate-900 mt-2">${f.count}</p>`}
+            <p class="text-xs text-slate-500 mt-1">${escapeHtmlText(f.sub)}</p>
+          </div>
+        `;
+      }).join("")}
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-8">
+      <div class="px-5 py-3.5 bg-teal-900 text-white flex items-center justify-between">
+        <h3 class="text-sm font-extrabold">Standar Rentang Nilai Pemeriksaan Kesehatan (Occupational Health FJM)</h3>
+        <span class="text-[11px] text-teal-200 font-semibold">Acuan Klinis DCU &amp; MCU</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 uppercase font-extrabold">
+              <th class="py-2.5 px-4">Parameter</th>
+              <th class="py-2.5 px-4 text-emerald-700">Normal</th>
+              <th class="py-2.5 px-4 text-amber-700">Waspada / Pre / Hipo</th>
+              <th class="py-2.5 px-4 text-rose-700">Risiko Tinggi (Hiper / High)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            ${p.healthProgram.referenceRanges.map(function(r) {
+              return `
+                <tr>
+                  <td class="py-2.5 px-4 font-bold text-slate-900">${escapeHtmlText(r.param)}</td>
+                  <td class="py-2.5 px-4 font-semibold text-emerald-700">${escapeHtmlText(r.normal)}</td>
+                  <td class="py-2.5 px-4 font-semibold text-amber-700">${escapeHtmlText(r.warning)}</td>
+                  <td class="py-2.5 px-4 font-semibold text-rose-700">${escapeHtmlText(r.danger)}</td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <h3 class="text-lg font-extrabold text-slate-900 mb-1">Pemeriksaan Kesehatan Dasar (DCU Sebelum Kerja)</h3>
+        <p class="text-xs text-slate-500 mb-4">Hasil screening kesehatan pekerja sebelum memulai aktivitas</p>
+
+        <div class="grid grid-cols-3 gap-3 mb-5 text-center">
+          <div class="bg-slate-100 rounded-2xl p-3.5">
+            <span class="text-[11px] font-bold text-slate-500 block">Total Check</span>
+            ${isEdit
+              ? `<input type="number" value="${p.healthProgram.dcuBeforeWork.totalCheck}" onchange="updateField('healthProgram.dcuBeforeWork.totalCheck', this.value, true)" class="w-20 text-center text-xl font-extrabold border border-slate-300 rounded mt-1 bg-white" />`
+              : `<span class="text-2xl font-extrabold text-slate-900 mt-1 block">${p.healthProgram.dcuBeforeWork.totalCheck}</span>`}
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+            <span class="text-[11px] font-bold text-emerald-700 block">Fit To Work</span>
+            ${isEdit
+              ? `<input type="number" value="${p.healthProgram.dcuBeforeWork.fitToWork}" onchange="updateField('healthProgram.dcuBeforeWork.fitToWork', this.value, true)" class="w-20 text-center text-xl font-extrabold border border-slate-300 rounded mt-1 bg-white" />`
+              : `<span class="text-2xl font-extrabold text-emerald-700 mt-1 block">${p.healthProgram.dcuBeforeWork.fitToWork}</span>`}
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5">
+            <span class="text-[11px] font-bold text-amber-700 block">Fit With Note</span>
+            ${isEdit
+              ? `<input type="number" value="${p.healthProgram.dcuBeforeWork.fitWithNote}" onchange="updateField('healthProgram.dcuBeforeWork.fitWithNote', this.value, true)" class="w-20 text-center text-xl font-extrabold border border-slate-300 rounded mt-1 bg-white" />`
+              : `<span class="text-2xl font-extrabold text-amber-700 mt-1 block">${p.healthProgram.dcuBeforeWork.fitWithNote}</span>`}
+          </div>
+        </div>
+
+        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">Rincian Penyebab Fit With Note</p>
+        <div class="space-y-2">
+          ${p.healthProgram.dcuBeforeWork.causes.map(function(c, idx) {
+            return `
+              <div class="flex items-center justify-between bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs">
+                <span class="font-bold text-slate-800">${escapeHtmlText(c.name)}</span>
+                ${isEdit
+                  ? `<input type="number" value="${c.count}" onchange="updateField('healthProgram.dcuBeforeWork.causes.${idx}.count', this.value, true)" class="w-16 text-right font-extrabold border border-slate-300 rounded px-2 py-0.5 bg-white" />`
+                  : `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-extrabold">${c.count} pekerja</span>`}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900 mb-1">Manajemen Fatigue (Kelelahan Kerja)</h3>
+          <p class="text-xs text-slate-500 mb-4">Pemantauan melalui Assessment Fatigue FJM Mobile</p>
+
+          <div class="grid grid-cols-3 gap-3 mb-5 text-center">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+              <span class="text-[11px] font-bold text-emerald-800 block">Sample Screening</span>
+              ${isEdit
+                ? `<input type="text" value="${escapeHtmlAttr(p.healthProgram.fatigue.sampleScreening)}" onchange="updateField('healthProgram.fatigue.sampleScreening', this.value)" class="w-24 text-center text-lg font-extrabold border border-slate-300 rounded mt-1 bg-white" />`
+                : `<span class="text-xl sm:text-2xl font-extrabold text-emerald-900 mt-1 block">${escapeHtmlText(p.healthProgram.fatigue.sampleScreening)}</span>`}
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5">
+              <span class="text-[11px] font-bold text-amber-800 block">Risiko Tinggi</span>
+              ${isEdit
+                ? `<input type="number" value="${p.healthProgram.fatigue.highRiskCount}" onchange="updateField('healthProgram.fatigue.highRiskCount', this.value, true)" class="w-20 text-center text-xl font-extrabold border border-slate-300 rounded mt-1 bg-white" />`
+                : `<span class="text-xl sm:text-2xl font-extrabold text-amber-700 mt-1 block">${p.healthProgram.fatigue.highRiskCount}</span>`}
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+              <span class="text-[11px] font-bold text-emerald-800 block">Kasus Fatigue</span>
+              ${isEdit
+                ? `<input type="number" value="${p.healthProgram.fatigue.fatigueConfirmed}" onchange="updateField('healthProgram.fatigue.fatigueConfirmed', this.value, true)" class="w-20 text-center text-xl font-extrabold border border-slate-300 rounded mt-1 bg-white" />`
+                : `<span class="text-xl sm:text-2xl font-extrabold text-emerald-700 mt-1 block">${p.healthProgram.fatigue.fatigueConfirmed}</span>`}
+            </div>
+          </div>
+
+          <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">Tindak Lanjut Verifikasi Risiko Tinggi</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            ${p.healthProgram.fatigue.followUps.map(function(fu, idx) {
+              return `
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
+                  <p class="text-xs font-bold text-slate-700">${escapeHtmlText(fu.name)}</p>
+                  ${isEdit
+                    ? `<input type="text" value="${escapeHtmlAttr(fu.count)}" onchange="updateField('healthProgram.fatigue.followUps.${idx}.count', this.value)" class="mt-1 w-full text-center text-xs font-extrabold border border-slate-300 rounded px-1.5 py-0.5 bg-white" />`
+                    : `<p class="text-sm font-extrabold text-emerald-700 mt-1">${escapeHtmlText(fu.count)}</p>`}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="mt-5 space-y-2">
+          ${p.healthProgram.campaigns.map(function(cmp) {
+            return `
+              <div class="bg-teal-50/70 border border-teal-200 rounded-xl p-3">
+                <p class="text-xs font-extrabold text-teal-900">${escapeHtmlText(cmp.title)} <span class="text-[10px] font-semibold text-teal-700">(${escapeHtmlText(cmp.ref)})</span></p>
+                <p class="text-[11px] text-slate-700 mt-0.5 leading-relaxed">${escapeHtmlText(cmp.points)}</p>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Health Report Dashboard · Status Kelaikan Kerja 2026</h3>
+          <p class="text-xs text-slate-500">Perbandingan Tren Bulanan Fit To Work vs Fit With Note</p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-extrabold">Monitoring Berkala</span>
+      </div>
+      ${hasChartJs ? `
+        <div class="h-64 w-full mb-4"><canvas id="fitToWorkChart"></canvas></div>
+      ` : `
+        <div class="p-4 bg-slate-50 rounded-xl text-xs text-slate-700 mb-4">
+          Fit To Work (${p.healthProgram.fitToWorkTrend.months.join(", ")}): <strong>${p.healthProgram.fitToWorkTrend.fit.join(" - ")}</strong>
+        </div>
+      `}
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs sm:text-sm font-semibold text-slate-800">
+        ${isEdit
+          ? `<input type="text" value="${escapeHtmlAttr(p.healthProgram.fitToWorkTrend.highlightNote)}" onchange="updateField('healthProgram.fitToWorkTrend.highlightNote', this.value)" class="w-full border border-slate-300 rounded px-2 py-1 bg-white" />`
+          : escapeHtmlText(p.healthProgram.fitToWorkTrend.highlightNote)}
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm mb-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">Slide 30 · Occupational Health &amp; Fatigue</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Dokumentasi Kegiatan Health (DCU Dokter, DCU Mandiri, Romberg &amp; Alcohol Test)</h3>
+          <p class="text-xs text-slate-500">Sisipkan foto dokumentasi pemeriksaan kesehatan dan uji fatigue pekerja di Plant &amp; Office.</p>
+        </div>
+        ${isEdit ? `
+          <button type="button" onclick="addHealthDoc()" class="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold">
+            + Tambah Foto Health
+          </button>
+        ` : ""}
+      </div>
+      ${renderPhotoGalleryGrid({
+        items: p.healthProgram.docs,
+        basePath: "healthProgram.docs",
+        isEdit: isEdit,
+        accentColor: "teal",
+        badgeText: "HEALTH & FATIGUE",
+        deleteFnName: "deleteHealthDoc",
+        uploadFnName: "uploadHealthDocPhoto"
+      })}
+    </div>
+
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Slide 31 · Promotive &amp; Preventive Health</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Dokumentasi Bugar Sehat, Inspeksi Kotak P3K &amp; Poster Safety/Health Campaign</h3>
+          <p class="text-xs text-slate-500">Sisipkan foto senam Bugar Sehat, DCU sebelum kerja, inspeksi kotak P3K, serta poster campaign (Bahaya Listrik &amp; Cegah ISPA).</p>
+        </div>
+        ${isEdit ? `
+          <button type="button" onclick="addHealthExtraDoc()" class="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">
+            + Tambah Foto / Poster
+          </button>
+        ` : ""}
+      </div>
+      ${renderPhotoGalleryGrid({
+        items: extraDocs,
+        basePath: "healthProgram.extraDocs",
+        isEdit: isEdit,
+        accentColor: "emerald",
+        badgeText: "P3K & CAMPAIGN",
+        deleteFnName: "deleteHealthExtraDoc",
+        uploadFnName: "uploadHealthExtraDocPhoto"
+      })}
+    </div>
+  `;
+}
+
+function addHealthDoc() {
+  const p = getCurrentPeriod();
+  p.healthProgram.docs.push({
+    id: "hdoc-" + Date.now(),
+    title: "Dokumentasi Kegiatan Health Baru",
+    caption: "Keterangan pemeriksaan kesehatan / fatigue",
+    photo: ""
+  });
+  saveState();
+  renderCurrentSection();
+}
+
+function deleteHealthDoc(idx) {
+  const p = getCurrentPeriod();
+  p.healthProgram.docs.splice(idx, 1);
+  saveState();
+  renderCurrentSection();
+}
+
+function uploadHealthDocPhoto(event, idx) {
+  handleImageUpload(event, function(dataUrl) {
+    updateField(`healthProgram.docs.${idx}.photo`, dataUrl, false, true);
+    showToast("Foto dokumentasi Health berhasil disisipkan.");
+  });
+}
+
+function addHealthExtraDoc() {
+  const p = getCurrentPeriod();
+  if (!p.healthProgram.extraDocs) p.healthProgram.extraDocs = [];
+  p.healthProgram.extraDocs.push({
+    id: "hxdoc-" + Date.now(),
+    title: "Dokumentasi Bugar Sehat / P3K / Poster",
+    caption: "Keterangan kegiatan kesehatan atau poster kampanye K3",
+    photo: ""
+  });
+  saveState();
+  renderCurrentSection();
+}
+
+function deleteHealthExtraDoc(idx) {
+  const p = getCurrentPeriod();
+  p.healthProgram.extraDocs.splice(idx, 1);
+  saveState();
+  renderCurrentSection();
+}
+
+function uploadHealthExtraDocPhoto(event, idx) {
+  handleImageUpload(event, function(dataUrl) {
+    updateField(`healthProgram.extraDocs.${idx}.photo`, dataUrl, false, true);
+    showToast("Foto dokumentasi P3K / Campaign berhasil disisipkan.");
+  });
+}
+
+// SLIDE 06: SUPPORT REQUIREMENT
+function renderSection6Support(p, isEdit) {
+  const hotIssueDocs = p.support.hotIssueDocs || [];
+  return `
+    <div class="mb-6">
+      <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-950 text-amber-300 text-xs font-extrabold mb-2">AGENDA 06 · SUPPORT REQUIREMENT</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Support Requirement — Reward, Punishment &amp; Hot Issues</h2>
+      <p class="text-sm text-slate-600 mt-1">Apresiasi perilaku aman pekerja, catatan pelanggaran, serta isu krusial yang memerlukan dukungan manajemen.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 border-t-4 border-t-emerald-600 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Safety Reward — Log Penghargaan</h3>
+            <p class="text-xs text-slate-500">Apresiasi pekerja dengan perilaku (safety action) terbaik</p>
+          </div>
+          ${isEdit ? `<button type="button" onclick="addReward()" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold">+ Reward</button>` : ""}
+        </div>
+
+        <div class="space-y-4">
+          ${p.support.rewards.map(function(rw, idx) {
+            return `
+              <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4">
+                ${isEdit ? `
+                  <input type="text" value="${escapeHtmlAttr(rw.worker)}" onchange="updateField('support.rewards.${idx}.worker', this.value)" class="w-full font-bold text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 mb-1.5 bg-white" />
+                  <textarea rows="2" onchange="updateField('support.rewards.${idx}.reason', this.value)" class="w-full text-xs text-slate-700 border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">${escapeHtmlText(rw.reason)}</textarea>
+                  <div class="mt-2 flex items-center gap-2">
+                    <label class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+                      ${rw.photo ? "Ganti Foto Reward" : "+ Sisipkan Foto Reward"}
+                      <input type="file" accept="image/*" onchange="uploadRewardPhoto(event, ${idx})" class="hidden" />
+                    </label>
+                    ${rw.photo ? `<button type="button" onclick="updateField('support.rewards.${idx}.photo', '', false, true)" class="text-xs text-rose-600 font-bold underline">Hapus Foto</button>` : ""}
+                  </div>
+                ` : `
+                  <p class="font-extrabold text-sm text-emerald-950">${escapeHtmlText(rw.worker)} <span class="text-xs font-semibold text-emerald-700">(${escapeHtmlText(rw.unit)})</span></p>
+                  <p class="text-xs text-slate-700 mt-1 leading-relaxed">${escapeHtmlText(rw.reason)}</p>
+                `}
+                ${rw.photo ? `
+                  <img src="${rw.photo}" onclick="openImageModal(this.src, 'Dokumentasi Safety Reward')" class="mt-3 w-full h-52 object-cover rounded-xl border border-emerald-300 cursor-pointer shadow-sm" />
+                ` : `
+                  <div class="mt-3 h-36 rounded-xl border-2 border-dashed border-emerald-300 bg-white/70 flex flex-col items-center justify-center text-center p-3 text-emerald-800">
+                    <span class="text-xs font-extrabold">Slot Dokumentasi Penyerahan Safety Reward</span>
+                    <span class="text-[11px] text-slate-500 mt-0.5">${isEdit ? "Klik tombol '+ Sisipkan Foto Reward' di atas" : "Aktifkan Mode Edit & Foto untuk mengunggah foto"}</span>
+                  </div>
+                `}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 border-t-4 border-t-slate-800 shadow-sm flex flex-col justify-between">
+        <div class="mb-4">
+          <h3 class="text-lg font-extrabold text-slate-900">Punishment — Pelanggaran Karyawan</h3>
+          <p class="text-xs text-slate-500">Catatan pelanggaran aturan keselamatan kerja bulan ${escapeHtmlText(p.name)}</p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 text-center my-auto">
+          ${isEdit ? `
+            <input type="text" value="${escapeHtmlAttr(p.support.punishments)}" onchange="updateField('support.punishments', this.value)" class="text-center font-extrabold text-xl border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
+          ` : `
+            <span class="inline-flex items-center px-6 py-2.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-xl font-extrabold">
+              ${escapeHtmlText(p.support.punishments)}
+            </span>
+            <p class="text-xs text-slate-600 mt-3 max-w-sm mx-auto">Tidak terdapat pelanggaran berat / sanksi disipliner K3 pada periode ${escapeHtmlText(p.name)}.</p>
+          `}
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm mb-8">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Hot Issues Bulanan &amp; Kebutuhan Dukungan Manajemen</h3>
+          <p class="text-xs text-slate-500">Isu strategis K3 di lapangan yang memerlukan perhatian dan keputusan manajemen</p>
+        </div>
+        ${isEdit ? `<button type="button" onclick="addHotIssue()" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">+ Tambah Hot Issue</button>` : ""}
+      </div>
+
+      <div class="space-y-4 mb-6">
+        ${p.support.hotIssues.map(function(hi, idx) {
+          return `
+            <div class="rounded-2xl p-5 border border-rose-200 bg-rose-50/40 flex flex-col lg:flex-row gap-4 items-start">
+              <div class="px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-extrabold shrink-0">
+                ISSUE #${idx + 1} · ${escapeHtmlText(hi.severity)}
+              </div>
+              <div class="flex-1">
+                ${isEdit ? `
+                  <input type="text" value="${escapeHtmlAttr(hi.title)}" onchange="updateField('support.hotIssues.${idx}.title', this.value)" class="w-full font-bold text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 mb-2 bg-white" />
+                  <textarea rows="3" onchange="updateField('support.hotIssues.${idx}.desc', this.value)" class="w-full text-xs text-slate-700 border border-slate-300 rounded-lg p-2.5 bg-white">${escapeHtmlText(hi.desc)}</textarea>
+                  <div class="mt-2 flex items-center gap-3">
+                    <label class="px-2.5 py-1 rounded bg-slate-800 text-white text-[11px] font-bold cursor-pointer">
+                      Upload Bukti Foto
+                      <input type="file" accept="image/*" onchange="uploadHotIssuePhoto(event, ${idx})" class="hidden" />
+                    </label>
+                    <button type="button" onclick="deleteHotIssue(${idx})" class="text-xs text-rose-600 font-bold underline">Hapus Issue</button>
+                  </div>
+                ` : `
+                  <h4 class="text-base font-extrabold text-slate-900">${escapeHtmlText(hi.title)}</h4>
+                  <p class="text-sm text-slate-700 mt-1.5 leading-relaxed text-justify">${escapeHtmlText(hi.desc)}</p>
+                `}
+              </div>
+              ${hi.photo ? `
+                <img src="${hi.photo}" onclick="openImageModal(this.src, '${escapeHtmlAttr(hi.title)}')" class="w-full lg:w-44 h-32 object-cover rounded-xl border border-rose-300 cursor-pointer shrink-0" />
+              ` : ""}
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      <div class="pt-6 border-t border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600">Dokumentasi Bukti Temuan Lapangan</span>
+            <h4 class="text-base font-extrabold text-slate-900">Foto Bukti Tensimeter (&gt;160 mmHg), Pemeriksaan MCU &amp; Surat Rekomendasi Medis</h4>
+          </div>
+          ${isEdit ? `
+            <button type="button" onclick="addHotIssueDoc()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">
+              + Tambah Bukti Foto Hot Issue
+            </button>
+          ` : ""}
+        </div>
+        ${renderPhotoGalleryGrid({
+          items: hotIssueDocs,
+          basePath: "support.hotIssueDocs",
+          isEdit: isEdit,
+          accentColor: "rose",
+          badgeText: "BUKTI HOT ISSUE",
+          deleteFnName: "deleteHotIssueDoc",
+          uploadFnName: "uploadHotIssueDocPhoto"
+        })}
+      </div>
+    </div>
+
+    <div class="rounded-3xl bg-gradient-to-r from-slate-950 via-emerald-950 to-slate-950 text-white overflow-hidden border border-emerald-800/70 shadow-lg">
+      <div class="h-1.5 w-full ak3u-hazard-bar"></div>
+      <div class="p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-black border border-slate-700 p-2 shrink-0">
+            ${renderBrandLogo(p.customLogo, "w-full h-full")}
+          </div>
+          <div>
+            <p class="text-xs font-extrabold tracking-widest uppercase text-amber-400">TERIMA KASIH · RAPAT P2K3</p>
+            <p class="text-lg sm:text-xl font-extrabold text-white italic mt-0.5">“Safety is not just a slogan, it's a way of life.”</p>
+            <p class="text-xs text-emerald-300 font-semibold mt-1">DEPARTEMEN K3 &amp; OPERASIONAL · PT. FOKUS JASA MITRA</p>
+          </div>
+        </div>
+        <button type="button" onclick="navigateTo('sec-0')" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-extrabold shrink-0 transition">
+          &uarr; Kembali ke Cover Rapat
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function addReward() {
+  const p = getCurrentPeriod();
+  p.support.rewards.push({
+    id: "rew-" + Date.now(),
+    worker: "Nama Pekerja Penerima Reward",
+    unit: "Unit Kerja / Area",
+    reason: "Apresiasi kepatuhan keselamatan dan perilaku aman di tempat kerja.",
+    photo: ""
+  });
+  saveState();
+  renderCurrentSection();
+}
+
+function uploadRewardPhoto(event, idx) {
+  handleImageUpload(event, function(dataUrl) {
+    updateField(`support.rewards.${idx}.photo`, dataUrl, false, true);
+    showToast("Foto Safety Reward berhasil disisipkan.");
+  });
+}
+
+function addHotIssue() {
+  const p = getCurrentPeriod();
+  p.support.hotIssues.push({
+    id: "hi-" + Date.now(),
+    severity: "TINGGI",
+    title: "Judul Hot Issue Baru",
+    desc: "Deskripsi temuan lapangan dan dukungan manajemen yang diharapkan...",
+    photo: ""
+  });
+  saveState();
+  renderCurrentSection();
+}
+
+function deleteHotIssue(idx) {
+  const p = getCurrentPeriod();
+  p.support.hotIssues.splice(idx, 1);
+  saveState();
+  renderCurrentSection();
+}
+
+function uploadHotIssuePhoto(event, idx) {
+  handleImageUpload(event, function(dataUrl) {
+    updateField(`support.hotIssues.${idx}.photo`, dataUrl, false, true);
+    showToast("Foto bukti Hot Issue berhasil disisipkan.");
+  });
+}
+
+function addHotIssueDoc() {
+  const p = getCurrentPeriod();
+  if (!p.support.hotIssueDocs) p.support.hotIssueDocs = [];
+  p.support.hotIssueDocs.push({
+    id: "hidoc-" + Date.now(),
+    title: "Bukti Dokumentasi Hot Issue",
+    caption: "Keterangan temuan lapangan / hasil pengukuran",
+    photo: ""
+  });
+  saveState();
+  renderCurrentSection();
+}
+
+function deleteHotIssueDoc(idx) {
+  const p = getCurrentPeriod();
+  p.support.hotIssueDocs.splice(idx, 1);
+  saveState();
+  renderCurrentSection();
+}
+
+function uploadHotIssueDocPhoto(event, idx) {
+  handleImageUpload(event, function(dataUrl) {
+    updateField(`support.hotIssueDocs.${idx}.photo`, dataUrl, false, true);
+    showToast("Foto bukti Hot Issue berhasil disisipkan.");
+  });
+}
+
+// =========================================================================
+// 8. CHART.JS VISUALIZATIONS
+// =========================================================================
+function initializeChartsForSection(sectionId, p) {
+  if (typeof window.Chart === "undefined") return;
+
+  if (sectionId === "sec-2") {
+    const ctx = document.getElementById("leadingProgramsChart");
+    if (!ctx) return;
+    const labels = p.kpi.leadingPrograms.map(function(item) { return item.name; });
+    const values = p.kpi.leadingPrograms.map(function(item) { return item.pct; });
+    const colors = values.map(function(v) { return v >= 90 ? "#059669" : v >= 40 ? "#F59E0B" : "#E11D48"; });
+
+    chartInstances.leading = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: labels,
+        datasets: [{
+          label: "Capaian (%)",
+          data: values,
+          backgroundColor: colors,
+          borderRadius: 6,
+          barThickness: 14
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(c) { return " Capaian: " + c.raw + "%"; }
+            }
+          }
+        },
+        scales: {
+          x: {
+            min: 0,
+            max: 100,
+            ticks: { callback: function(val) { return val + "%"; }, font: { size: 11, weight: "bold" } },
+            grid: { color: "#E2E8F0" }
+          },
+          y: {
+            ticks: { font: { size: 11, weight: "600" }, color: "#1E293B" },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  }
+
+  if (sectionId === "sec-3") {
+    const injCtx = document.getElementById("injuryTrendChart");
+    if (injCtx) {
+      chartInstances.injury = new Chart(injCtx, {
+        type: "bar",
+        data: {
+          labels: p.incidents.trendMonths,
+          datasets: [
+            { label: "MTI", data: p.incidents.injuryTrends.mti, backgroundColor: "#E11D48", borderRadius: 4 },
+            { label: "Property Damage", data: p.incidents.injuryTrends.pd, backgroundColor: "#F59E0B", borderRadius: 4 },
+            { label: "LTI", data: p.incidents.injuryTrends.lti, backgroundColor: "#047857", borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11, weight: "bold" } } } },
+          scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 1 } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    const trafCtx = document.getElementById("trafficTrendChart");
+    if (trafCtx) {
+      chartInstances.traffic = new Chart(trafCtx, {
+        type: "line",
+        data: {
+          labels: p.incidents.trendMonths,
+          datasets: [
+            {
+              label: "Luar Area",
+              data: p.incidents.trafficTrends.luarArea,
+              borderColor: "#E11D48",
+              backgroundColor: "rgba(225, 29, 72, 0.12)",
+              fill: true,
+              tension: 0.35,
+              pointRadius: 4
+            },
+            {
+              label: "Dalam Area",
+              data: p.incidents.trafficTrends.dalamArea,
+              borderColor: "#047857",
+              backgroundColor: "rgba(4, 120, 87, 0.12)",
+              fill: true,
+              tension: 0.35,
+              pointRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11, weight: "bold" } } } },
+          scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 1 } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+  }
+
+  if (sectionId === "sec-5") {
+    const fitCtx = document.getElementById("fitToWorkChart");
+    if (fitCtx) {
+      chartInstances.fit = new Chart(fitCtx, {
+        type: "line",
+        data: {
+          labels: p.healthProgram.fitToWorkTrend.months,
+          datasets: [
+            {
+              label: "Fit With Note",
+              data: p.healthProgram.fitToWorkTrend.fitNote,
+              borderColor: "#F59E0B",
+              backgroundColor: "rgba(245, 158, 11, 0.14)",
+              fill: true,
+              tension: 0.35,
+              pointRadius: 4
+            },
+            {
+              label: "Fit To Work",
+              data: p.healthProgram.fitToWorkTrend.fit,
+              borderColor: "#047857",
+              backgroundColor: "rgba(4, 120, 87, 0.14)",
+              fill: true,
+              tension: 0.35,
+              pointRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11, weight: "bold" } } } },
+          scales: {
+            y: { beginAtZero: true },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+  }
+}
+
+// =========================================================================
+// 9. MODALS & TOAST HELPERS
+// =========================================================================
+function openImageModal(src, caption) {
+  if (!src) return;
+  document.getElementById("image-modal-src").src = src;
+  document.getElementById("image-modal-caption").textContent = caption || "Dokumentasi P2K3";
+  document.getElementById("image-modal").classList.remove("hidden");
+}
+
+function closeImageModal() {
+  document.getElementById("image-modal").classList.add("hidden");
+}
+
+function openConfirmModal(title, msg, onConfirm) {
+  document.getElementById("confirm-modal-title").textContent = title;
+  document.getElementById("confirm-modal-msg").textContent = msg;
+  pendingConfirmCallback = onConfirm;
+  document.getElementById("confirm-modal").classList.remove("hidden");
+}
+
+function closeConfirmModal() {
+  pendingConfirmCallback = null;
+  document.getElementById("confirm-modal").classList.add("hidden");
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const box = document.getElementById("toast-box");
+  document.getElementById("toast-message").textContent = msg;
+  box.classList.remove("translate-y-20", "opacity-0");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function() {
+    box.classList.add("translate-y-20", "opacity-0");
+  }, 2800);
+}
+
+// =========================================================================
+// 10. INITIALIZE APP
+// =========================================================================
+window.addEventListener("DOMContentLoaded", function() {
+  const confirmOkBtn = document.getElementById("confirm-modal-ok");
+  if (confirmOkBtn) {
+    confirmOkBtn.addEventListener("click", function() {
+      if (typeof pendingConfirmCallback === "function") {
+        pendingConfirmCallback();
+      }
+      closeConfirmModal();
+    });
+  }
+
+  loadState();
+  updateHeaderControls();
+  renderSidebar();
+  updateFooterBar();
+  renderCurrentSection();
+});
