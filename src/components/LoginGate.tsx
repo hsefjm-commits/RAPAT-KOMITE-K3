@@ -138,7 +138,7 @@ export const LoginGate: React.FC<LoginGateProps> = ({
                   Portal Presentasi · Standar AK3U
                 </p>
                 <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1.5 text-balance">
-                  Rapat P2K3
+                  RAPAT KOMITE K3
                 </h1>
                 <p className="text-sm font-semibold text-slate-200 mt-1">
                   PT. FOKUS JASA MITRA
@@ -165,14 +165,14 @@ export const LoginGate: React.FC<LoginGateProps> = ({
         <div className="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-center">
           <div className="mb-6">
             <p className="text-xs font-semibold text-emerald-800">
-              {isSetupMode ? "Pengaturan Akun Awal" : "Akses Terbatas P2K3"}
+              {isSetupMode ? "Pengaturan Akun Awal" : "Akses Terbatas KOMITE K3"}
             </p>
             <h2 className="text-2xl font-bold text-slate-900 mt-1">
               {isSetupMode ? "Buat Username & Password Admin" : "Masuk ke Dashboard Presentasi"}
             </h2>
             <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
               {isSetupMode
-                ? "Tentukan username dan password admin pertama Anda untuk mengamankan akses presentasi Rapat P2K3 PT. Fokus Jasa Mitra."
+                ? "Tentukan username dan password admin pertama Anda untuk mengamankan akses presentasi Rapat Komite K3 PT. Fokus Jasa Mitra."
                 : "Masukkan username dan password resmi, atau gunakan akun Google admin untuk masuk langsung."}
             </p>
           </div>

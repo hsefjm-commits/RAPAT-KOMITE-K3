@@ -38,7 +38,7 @@ export const Slide1Pica: React.FC<Slide1PicaProps> = ({
           ...prev.pica.items,
           {
             id: Date.now(),
-            deviasi: "Temuan baru hasil rapat P2K3",
+            deviasi: "Temuan baru hasil rapat Komite K3",
             tindakan: "Rencana tindakan perbaikan",
             pic: "Departemen Operasional / K3",
             tglSelesai: "30/12/2026",
@@ -96,7 +96,7 @@ export const Slide1Pica: React.FC<Slide1PicaProps> = ({
         agendaCode="01"
         category="AK3U PICA"
         periodName={period.name}
-        title="Tindak Lanjut PICA — Notulensi Rapat P2K3"
+        title="Tindak Lanjut PICA — Notulensi Rapat Komite K3"
         subtitle={period.pica.subtitle}
         actions={
           <div className="flex flex-wrap items-center gap-2.5">
@@ -343,7 +343,7 @@ export const Slide1Pica: React.FC<Slide1PicaProps> = ({
         <div className="mb-4">
           <h3 className="text-lg font-bold text-slate-900">Galeri Bukti Perbaikan PICA</h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            Dokumentasi eviden penyelesaian temuan rapat P2K3 periode {period.name}
+            Dokumentasi eviden penyelesaian temuan rapat Komite K3 periode {period.name}
           </p>
         </div>
 

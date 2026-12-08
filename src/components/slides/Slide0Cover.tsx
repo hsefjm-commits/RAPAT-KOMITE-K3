@@ -66,7 +66,7 @@ export const Slide0Cover: React.FC<Slide0CoverProps> = ({
                 <span aria-hidden="true" className="text-slate-600">
                   ·
                 </span>
-                <span className="text-amber-300">P2K3 Standar AK3U</span>
+                <span className="text-amber-300">Komite K3 Standar AK3U</span>
                 <span aria-hidden="true" className="text-slate-600">
                   ·
                 </span>
@@ -218,7 +218,7 @@ export const Slide0Cover: React.FC<Slide0CoverProps> = ({
               Ruang Lingkup Pembahasan · Standar AK3U
             </p>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
-              Agenda Rapat P2K3 — {period.name}
+              Agenda Rapat Komite K3 — {period.name}
             </h2>
           </div>
           <p className="text-xs text-slate-500">

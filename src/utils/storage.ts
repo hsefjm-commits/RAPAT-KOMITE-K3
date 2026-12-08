@@ -12,20 +12,89 @@ export function createInitialState(): AppState {
   };
 }
 
+function replaceP2k3Text(text: string): string {
+  return text
+    .replace(/RAPAT P2K3/g, "RAPAT KOMITE K3")
+    .replace(/Rapat P2K3/g, "Rapat Komite K3")
+    .replace(/rapat P2K3/g, "rapat Komite K3")
+    .replace(/P2K3 Bulanan/g, "Komite K3 Bulanan")
+    .replace(/P2K3 bulanan/g, "Komite K3 bulanan");
+}
+
+const REMOVED_DEFAULT_CAMPAIGNS = new Set([
+  "Bahaya Listrik — Cara Kerja Aman Pekerjaan Listrik",
+  "Cegah ISPA di Lingkungan Kerja",
+]);
+
+function migratePeriodLabels(periods: AppState["periods"]): AppState["periods"] {
+  const migrated: AppState["periods"] = {};
+  for (const [id, period] of Object.entries(periods)) {
+    migrated[id] = {
+      ...period,
+      cover: {
+        ...period.cover,
+        title: replaceP2k3Text(period.cover.title),
+        agendas: period.cover.agendas.map((ag) => ({
+          ...ag,
+          desc: replaceP2k3Text(ag.desc),
+        })),
+      },
+      pica: {
+        ...period.pica,
+        subtitle: replaceP2k3Text(period.pica.subtitle),
+        items: period.pica.items.map((item) => ({
+          ...item,
+          deviasi: replaceP2k3Text(item.deviasi),
+        })),
+      },
+      kpi: {
+        ...period.kpi,
+        leadingSummary: period.kpi.leadingSummary.map((item) => ({
+          ...item,
+          desc: replaceP2k3Text(item.desc),
+        })),
+        leadingPrograms: period.kpi.leadingPrograms.map((item) => ({
+          ...item,
+          name: replaceP2k3Text(item.name),
+        })),
+      },
+      healthProgram: {
+        ...period.healthProgram,
+        fitToWorkTrend: {
+          ...period.healthProgram.fitToWorkTrend,
+          temporaryUnfit:
+            Array.isArray(period.healthProgram.fitToWorkTrend?.temporaryUnfit) &&
+            period.healthProgram.fitToWorkTrend.temporaryUnfit.length ===
+              period.healthProgram.fitToWorkTrend.months.length
+              ? period.healthProgram.fitToWorkTrend.temporaryUnfit
+              : period.healthProgram.fitToWorkTrend.months.map(
+                  (_, i) => period.healthProgram.fitToWorkTrend?.temporaryUnfit?.[i] ?? 0
+                ),
+        },
+        campaigns: (period.healthProgram.campaigns ?? []).filter(
+          (cmp) => !REMOVED_DEFAULT_CAMPAIGNS.has(cmp.title)
+        ),
+      },
+    };
+  }
+  return migrated;
+}
+
 export function loadPersistedState(): AppState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return createInitialState();
     const parsed = JSON.parse(raw) as Partial<AppState>;
     if (parsed && parsed.periods && Object.keys(parsed.periods).length > 0) {
+      const migratedPeriods = migratePeriodLabels(parsed.periods);
       return {
         mode: parsed.mode === "edit" ? "edit" : "present",
         activeSection: parsed.activeSection || "sec-0",
         activePeriodId:
-          parsed.activePeriodId && parsed.periods[parsed.activePeriodId]
+          parsed.activePeriodId && migratedPeriods[parsed.activePeriodId]
             ? parsed.activePeriodId
-            : Object.keys(parsed.periods)[0],
-        periods: parsed.periods,
+            : Object.keys(migratedPeriods)[0],
+        periods: migratedPeriods,
       };
     }
   } catch {

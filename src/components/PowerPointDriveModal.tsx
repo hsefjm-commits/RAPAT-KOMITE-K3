@@ -278,7 +278,7 @@ export const PowerPointDriveModal: React.FC<PowerPointDriveModalProps> = ({
             <span>
               <strong>Simpan otomatis ke Google Drive</strong> (folder{" "}
               <span className="font-medium text-emerald-800">
-                Rapat P2K3 — PT. Fokus Jasa Mitra
+                Rapat Komite K3 — PT. Fokus Jasa Mitra
               </span>
               ) bersamaan saat file diunduh.
             </span>

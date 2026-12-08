@@ -35,9 +35,33 @@ export const Slide5HealthProgram: React.FC<Slide5HealthProgramProps> = ({
         month,
         "Fit With Note": period.healthProgram.fitToWorkTrend.fitNote[idx] ?? 0,
         "Fit To Work": period.healthProgram.fitToWorkTrend.fit[idx] ?? 0,
+        "Temporary Unfit To Work": period.healthProgram.fitToWorkTrend.temporaryUnfit?.[idx] ?? 0,
       })),
     [period.healthProgram.fitToWorkTrend]
   );
+
+  const updateFitTrendValue = (
+    field: "fit" | "fitNote" | "temporaryUnfit",
+    monthIdx: number,
+    value: number
+  ) => {
+    onUpdatePeriod((prev) => {
+      const monthsLen = prev.healthProgram.fitToWorkTrend.months.length;
+      const existing = prev.healthProgram.fitToWorkTrend[field] ?? [];
+      const nextSeries = Array.from({ length: monthsLen }, (_, i) => existing[i] ?? 0);
+      nextSeries[monthIdx] = Math.max(0, value);
+      return {
+        ...prev,
+        healthProgram: {
+          ...prev.healthProgram,
+          fitToWorkTrend: {
+            ...prev.healthProgram.fitToWorkTrend,
+            [field]: nextSeries,
+          },
+        },
+      };
+    });
+  };
 
   const updateHealthDoc = (idx: number, patch: Partial<PhotoDocItem>) => {
     onUpdatePeriod((prev) => {
@@ -456,21 +480,118 @@ export const Slide5HealthProgram: React.FC<Slide5HealthProgramProps> = ({
             </div>
           </div>
 
-          <div className="space-y-3 pt-4 border-t border-slate-200">
-            {period.healthProgram.campaigns.map((cmp) => (
-              <div key={cmp.title} className="text-xs">
-                <p className="font-bold text-teal-900">
-                  {cmp.title}{" "}
-                  <span className="font-normal text-slate-500">· {cmp.ref}</span>
-                </p>
-                <p className="text-slate-600 mt-0.5 leading-relaxed">{cmp.points}</p>
-              </div>
-            ))}
-          </div>
+          {(period.healthProgram.campaigns.length > 0 || isEdit) && (
+            <div className="space-y-3 pt-4 border-t border-slate-200">
+              {period.healthProgram.campaigns.map((cmp, idx) => (
+                <div key={`${cmp.title}-${idx}`} className="text-xs">
+                  {isEdit ? (
+                    <div className="space-y-1.5 rounded-lg border border-slate-200 bg-slate-50 p-2.5">
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="text"
+                          value={cmp.title}
+                          placeholder="Judul catatan / kampanye"
+                          onChange={(e) =>
+                            onUpdatePeriod((prev) => {
+                              const next = [...prev.healthProgram.campaigns];
+                              next[idx] = { ...next[idx], title: e.target.value };
+                              return {
+                                ...prev,
+                                healthProgram: { ...prev.healthProgram, campaigns: next },
+                              };
+                            })
+                          }
+                          className="flex-1 rounded border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-teal-900"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onUpdatePeriod((prev) => ({
+                              ...prev,
+                              healthProgram: {
+                                ...prev.healthProgram,
+                                campaigns: prev.healthProgram.campaigns.filter((_, i) => i !== idx),
+                              },
+                            }))
+                          }
+                          className="text-xs font-medium text-rose-600 hover:text-rose-800 cursor-pointer px-1.5"
+                        >
+                          Hapus
+                        </button>
+                      </div>
+                      <input
+                        type="text"
+                        value={cmp.ref}
+                        placeholder="Referensi / subjudul (opsional)"
+                        onChange={(e) =>
+                          onUpdatePeriod((prev) => {
+                            const next = [...prev.healthProgram.campaigns];
+                            next[idx] = { ...next[idx], ref: e.target.value };
+                            return {
+                              ...prev,
+                              healthProgram: { ...prev.healthProgram, campaigns: next },
+                            };
+                          })
+                        }
+                        className="w-full rounded border border-slate-300 bg-white px-2 py-1 text-xs text-slate-600"
+                      />
+                      <textarea
+                        rows={2}
+                        value={cmp.points}
+                        placeholder="Isi catatan / poin edukasi..."
+                        onChange={(e) =>
+                          onUpdatePeriod((prev) => {
+                            const next = [...prev.healthProgram.campaigns];
+                            next[idx] = { ...next[idx], points: e.target.value };
+                            return {
+                              ...prev,
+                              healthProgram: { ...prev.healthProgram, campaigns: next },
+                            };
+                          })
+                        }
+                        className="w-full rounded border border-slate-300 bg-white px-2 py-1 text-xs text-slate-700"
+                      />
+                    </div>
+                  ) : (
+                    <>
+                      <p className="font-bold text-teal-900">
+                        {cmp.title}
+                        {cmp.ref && (
+                          <span className="font-normal text-slate-500"> · {cmp.ref}</span>
+                        )}
+                      </p>
+                      <p className="text-slate-600 mt-0.5 leading-relaxed">{cmp.points}</p>
+                    </>
+                  )}
+                </div>
+              ))}
+              {isEdit && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onUpdatePeriod((prev) => ({
+                      ...prev,
+                      healthProgram: {
+                        ...prev.healthProgram,
+                        campaigns: [
+                          ...prev.healthProgram.campaigns,
+                          { title: "", ref: "", points: "" },
+                        ],
+                      },
+                    }))
+                  }
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 hover:text-teal-950 cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Tambah Catatan Kampanye K3</span>
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Fit To Work vs Fit With Note Trend Chart */}
+      {/* Fit To Work vs Fit With Note vs Temporary Unfit To Work Trend Chart */}
       <section className="rounded-xl bg-white border border-slate-200 p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
           <div>
@@ -478,7 +599,7 @@ export const Slide5HealthProgram: React.FC<Slide5HealthProgramProps> = ({
               Health Report Dashboard — Status Kelaikan Kerja 2026
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Perbandingan tren bulanan Fit To Work terhadap Fit With Note
+              Perbandingan tren bulanan Fit To Work, Fit With Note, dan Temporary Unfit To Work
             </p>
           </div>
           <span className="text-xs font-medium text-teal-800">Monitoring Berkala</span>
@@ -495,6 +616,10 @@ export const Slide5HealthProgram: React.FC<Slide5HealthProgramProps> = ({
                 <linearGradient id="fitWorkGrad" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#059669" stopOpacity={0.22} />
                   <stop offset="95%" stopColor="#059669" stopOpacity={0.02} />
+                </linearGradient>
+                <linearGradient id="tempUnfitGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#E11D48" stopOpacity={0.22} />
+                  <stop offset="95%" stopColor="#E11D48" stopOpacity={0.02} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
@@ -531,9 +656,103 @@ export const Slide5HealthProgram: React.FC<Slide5HealthProgramProps> = ({
                 strokeWidth={2.5}
                 fill="url(#fitWorkGrad)"
               />
+              <Area
+                type="monotone"
+                dataKey="Temporary Unfit To Work"
+                stroke="#E11D48"
+                strokeWidth={2.5}
+                fill="url(#tempUnfitGrad)"
+              />
             </AreaChart>
           </ResponsiveContainer>
         </div>
+
+        {/* Editable Monthly Input Grid for Fit To Work, Fit With Note & Temporary Unfit To Work */}
+        {isEdit && (
+          <div className="mb-5 pt-4 border-t border-slate-200 space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-bold text-slate-800">
+                Input Data Grafik Bulanan (Fit To Work, Fit With Note &amp; Temporary Unfit To Work)
+              </p>
+              <span className="text-[11px] text-slate-500">Perubahan langsung memperbarui grafik</span>
+            </div>
+            <div className="overflow-x-auto rounded-lg border border-slate-200">
+              <table className="w-full text-xs text-left border-collapse">
+                <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                  <tr>
+                    <th className="py-2 px-3 font-semibold whitespace-nowrap min-w-[175px]">
+                      Kategori Status
+                    </th>
+                    {period.healthProgram.fitToWorkTrend.months.map((m) => (
+                      <th key={m} className="py-2 px-2 text-center font-semibold whitespace-nowrap">
+                        {m}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  <tr>
+                    <td className="py-2 px-3 font-semibold text-emerald-800 whitespace-nowrap">
+                      Fit To Work
+                    </td>
+                    {period.healthProgram.fitToWorkTrend.months.map((m, idx) => (
+                      <td key={`fit-${m}`} className="py-1.5 px-1.5 text-center">
+                        <input
+                          type="number"
+                          min={0}
+                          aria-label={`Fit To Work bulan ${m}`}
+                          value={period.healthProgram.fitToWorkTrend.fit[idx] ?? 0}
+                          onChange={(e) =>
+                            updateFitTrendValue("fit", idx, Number(e.target.value) || 0)
+                          }
+                          className="w-16 text-center font-mono text-xs font-semibold border border-slate-300 rounded px-1.5 py-1 bg-white focus:outline-none focus:border-emerald-600"
+                        />
+                      </td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td className="py-2 px-3 font-semibold text-amber-800 whitespace-nowrap">
+                      Fit With Note
+                    </td>
+                    {period.healthProgram.fitToWorkTrend.months.map((m, idx) => (
+                      <td key={`fitNote-${m}`} className="py-1.5 px-1.5 text-center">
+                        <input
+                          type="number"
+                          min={0}
+                          aria-label={`Fit With Note bulan ${m}`}
+                          value={period.healthProgram.fitToWorkTrend.fitNote[idx] ?? 0}
+                          onChange={(e) =>
+                            updateFitTrendValue("fitNote", idx, Number(e.target.value) || 0)
+                          }
+                          className="w-16 text-center font-mono text-xs font-semibold border border-slate-300 rounded px-1.5 py-1 bg-white focus:outline-none focus:border-amber-600"
+                        />
+                      </td>
+                    ))}
+                  </tr>
+                  <tr className="bg-rose-50/40">
+                    <td className="py-2 px-3 font-semibold text-rose-700 whitespace-nowrap">
+                      Temporary Unfit To Work
+                    </td>
+                    {period.healthProgram.fitToWorkTrend.months.map((m, idx) => (
+                      <td key={`tempUnfit-${m}`} className="py-1.5 px-1.5 text-center">
+                        <input
+                          type="number"
+                          min={0}
+                          aria-label={`Temporary Unfit To Work bulan ${m}`}
+                          value={period.healthProgram.fitToWorkTrend.temporaryUnfit?.[idx] ?? 0}
+                          onChange={(e) =>
+                            updateFitTrendValue("temporaryUnfit", idx, Number(e.target.value) || 0)
+                          }
+                          className="w-16 text-center font-mono text-xs font-semibold border border-rose-300 rounded px-1.5 py-1 bg-white text-rose-900 focus:outline-none focus:border-rose-600"
+                        />
+                      </td>
+                    ))}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
 
         <div className="pt-4 border-t border-slate-200 text-sm text-slate-700 font-medium">
           {isEdit ? (

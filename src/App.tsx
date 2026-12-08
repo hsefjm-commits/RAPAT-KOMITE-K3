@@ -312,7 +312,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `Backup-Rapat-P2K3-FJM-${currentPeriod.id}.json`;
+    a.download = `Backup-Rapat-Komite-K3-FJM-${currentPeriod.id}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -380,7 +380,7 @@ export default function App() {
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-6 text-slate-600 gap-3">
         <Loader2 className="w-6 h-6 animate-spin text-emerald-700" />
-        <p className="text-sm font-medium">Memuat portal Rapat P2K3...</p>
+        <p className="text-sm font-medium">Memuat portal Rapat Komite K3...</p>
       </div>
     );
   }
@@ -531,7 +531,7 @@ export default function App() {
               </div>
               <div className="min-w-0">
                 <p className="text-sm font-bold text-white truncate">PT. Fokus Jasa Mitra</p>
-                <p className="text-[11px] text-slate-400 truncate">Rapat P2K3 · AK3U</p>
+                <p className="text-[11px] text-slate-400 truncate">Rapat Komite K3 · AK3U</p>
               </div>
             </button>
             <button
@@ -589,7 +589,7 @@ export default function App() {
 
           {/* Agenda Slide Navigation */}
           <nav
-            aria-label="Agenda Presentasi P2K3"
+            aria-label="Agenda Presentasi Komite K3"
             className="flex-1 overflow-y-auto px-3 py-4 space-y-1"
           >
             <p className="px-2.5 pb-1.5 text-[11px] font-medium text-slate-500">
@@ -689,7 +689,7 @@ export default function App() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-semibold text-white truncate">{authUser.username}</p>
-                  <p className="text-[10px] text-slate-400 truncate">Admin P2K3</p>
+                  <p className="text-[10px] text-slate-400 truncate">Admin Komite K3</p>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-1.5">
@@ -749,7 +749,7 @@ export default function App() {
             {/* Breadcrumb Trail */}
             <div className="flex items-center gap-2 text-xs sm:text-sm min-w-0 truncate">
               <span className="font-semibold text-slate-900 whitespace-nowrap shrink-0">
-                Rapat P2K3
+                Rapat Komite K3
               </span>
               <span aria-hidden="true" className="text-slate-300 shrink-0">
                 /

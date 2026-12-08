@@ -72,7 +72,7 @@ export const googleLogout = async (): Promise<void> => {
   cachedAccessToken = null;
 };
 
-const FOLDER_NAME = "Rapat P2K3 — PT. Fokus Jasa Mitra";
+const FOLDER_NAME = "Rapat Komite K3 — PT. Fokus Jasa Mitra";
 const PPTX_MIME =
   "application/vnd.openxmlformats-officedocument.presentationml.presentation";
 
@@ -121,7 +121,7 @@ export async function uploadPptxToGoogleDrive(
   const metadata: Record<string, unknown> = {
     name: fileName,
     mimeType: PPTX_MIME,
-    description: "Presentasi Rapat P2K3 — PT. Fokus Jasa Mitra (Standar AK3U)",
+    description: "Presentasi Rapat Komite K3 — PT. Fokus Jasa Mitra (Standar AK3U)",
   };
   if (folderId) {
     metadata.parents = [folderId];

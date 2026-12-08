@@ -440,7 +440,7 @@ export default async function handler(req: VercelRequest, res: ServerResponse): 
       if (envAllowlist.length > 0) {
         if (!envAllowlist.includes(verifiedGoogle.email)) {
           sendJson(res, 403, {
-            error: "Akun Google ini tidak terdaftar dalam daftar akses Rapat P2K3.",
+            error: "Akun Google ini tidak terdaftar dalam daftar akses Rapat Komite K3.",
           });
           return;
         }

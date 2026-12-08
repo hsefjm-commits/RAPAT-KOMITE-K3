@@ -509,7 +509,7 @@ export const Slide6Support: React.FC<Slide6SupportProps> = ({
             </div>
             <div>
               <p className="text-xs font-semibold text-amber-300">
-                Terima Kasih · Rapat P2K3 {period.name}
+                Terima Kasih · Rapat Komite K3 {period.name}
               </p>
               <p className="text-lg sm:text-xl font-bold text-white italic mt-0.5">
                 {period.cover.quote}

@@ -113,7 +113,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-3.5">
           <div>
             <label htmlFor="cp-username" className="block text-xs font-semibold text-slate-700 mb-1">
-              Username Login P2K3
+              Username Login Komite K3
             </label>
             <input
               id="cp-username"

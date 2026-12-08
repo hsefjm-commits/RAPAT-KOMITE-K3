@@ -48,7 +48,7 @@ function addSlideHeaderBar(
     color: COLORS.emerald,
   });
 
-  slide.addText("PT. FOKUS JASA MITRA  ·  P2K3 AK3U", {
+  slide.addText("PT. FOKUS JASA MITRA  ·  KOMITE K3 AK3U", {
     x: 9.8,
     y: 0.25,
     w: 2.93,
@@ -81,7 +81,7 @@ function addSlideHeaderBar(
 }
 
 function addFooter(slide: PptxGenJS.Slide, periodName: string, slideNumber: number) {
-  slide.addText(`Rapat P2K3 — PT. Fokus Jasa Mitra (${periodName})`, {
+  slide.addText(`Rapat Komite K3 — PT. Fokus Jasa Mitra (${periodName})`, {
     x: 0.6,
     y: 7.12,
     w: 8,
@@ -183,7 +183,7 @@ export async function generateP2k3PowerPoint(
   pptx.layout = "LAYOUT_WIDE"; // 13.33 x 7.5 in (16:9)
   pptx.author = "Departemen K3 & Operasional — PT. Fokus Jasa Mitra";
   pptx.company = period.cover.company;
-  pptx.subject = `Rapat P2K3 ${period.name}`;
+  pptx.subject = `Rapat Komite K3 ${period.name}`;
   pptx.title = `${period.cover.title} — ${period.name}`;
 
   let slideCount = 0;
@@ -204,7 +204,7 @@ export async function generateP2k3PowerPoint(
     slide.addShape("rect", { x: 0, y: 0, w: 9.0, h: 0.14, fill: { color: COLORS.emerald } });
     slide.addShape("rect", { x: 9.0, y: 0, w: 4.33, h: 0.14, fill: { color: COLORS.amber } });
 
-    slide.addText(`${period.cover.periodLabel.toUpperCase()}   ·   P2K3 STANDAR AK3U`, {
+    slide.addText(`${period.cover.periodLabel.toUpperCase()}   ·   KOMITE K3 STANDAR AK3U`, {
       x: 0.8,
       y: 0.75,
       w: 11.7,
@@ -353,7 +353,7 @@ export async function generateP2k3PowerPoint(
     slide.background = { color: "F8FAFC" };
     addSlideHeaderBar(
       slide,
-      "AGENDA RAPAT P2K3",
+      "AGENDA RAPAT KOMITE K3",
       `Ruang Lingkup Pembahasan — ${period.name}`,
       period.name
     );
@@ -419,7 +419,7 @@ export async function generateP2k3PowerPoint(
     addSlideHeaderBar(
       slide,
       "AGENDA 01 · AK3U PICA",
-      "Tindak Lanjut PICA — Notulensi Rapat P2K3",
+      "Tindak Lanjut PICA — Notulensi Rapat Komite K3",
       period.name
     );
 
@@ -1416,18 +1416,21 @@ export async function generateP2k3PowerPoint(
     });
 
     const campaignLines = period.healthProgram.campaigns
-      .map((c) => `• ${c.title} (${c.ref})`)
+      .filter((c) => c.title.trim().length > 0 || c.points.trim().length > 0)
+      .map((c) => (c.ref ? `• ${c.title} (${c.ref})` : `• ${c.title}`))
       .join("\n");
-    slide.addText(`Kampanye Kesehatan & Keselamatan:\n${campaignLines}`, {
-      x: 7.05,
-      y: 5.0,
-      w: 5.45,
-      h: 1.55,
-      fontFace: FONT_MAIN,
-      fontSize: 10,
-      color: "0F766E",
-      valign: "top",
-    });
+    if (campaignLines) {
+      slide.addText(`Kampanye Kesehatan & Keselamatan:\n${campaignLines}`, {
+        x: 7.05,
+        y: 5.0,
+        w: 5.45,
+        h: 1.55,
+        fontFace: FONT_MAIN,
+        fontSize: 10,
+        color: "0F766E",
+        valign: "top",
+      });
+    }
 
     addFooter(slide, period.name, nextNum());
   }
@@ -1467,13 +1470,20 @@ export async function generateP2k3PowerPoint(
           labels: period.healthProgram.fitToWorkTrend.months,
           values: period.healthProgram.fitToWorkTrend.fit,
         },
+        {
+          name: "Temporary Unfit To Work",
+          labels: period.healthProgram.fitToWorkTrend.months,
+          values:
+            period.healthProgram.fitToWorkTrend.temporaryUnfit ??
+            period.healthProgram.fitToWorkTrend.months.map(() => 0),
+        },
       ],
       {
         x: 0.8,
         y: 1.38,
         w: 11.73,
         h: 2.9,
-        chartColors: [COLORS.amber, COLORS.emerald],
+        chartColors: [COLORS.amber, COLORS.emerald, COLORS.rose],
         showLegend: true,
         legendPos: "b",
         lineSmooth: true,
@@ -1713,7 +1723,7 @@ export async function generateP2k3PowerPoint(
       color: COLORS.emeraldAccent,
     });
 
-    slide.addText(`Rapat P2K3 — ${period.name}`, {
+    slide.addText(`Rapat Komite K3 — ${period.name}`, {
       x: 1.2,
       y: 4.75,
       w: 10.93,
@@ -1726,7 +1736,7 @@ export async function generateP2k3PowerPoint(
   }
 
   const slug = period.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-  const fileName = `Rapat-P2K3-PT-Fokus-Jasa-Mitra-${slug}.pptx`;
+  const fileName = `Rapat-Komite-K3-PT-Fokus-Jasa-Mitra-${slug}.pptx`;
   const output = await pptx.write({ outputType: "blob" });
   const blob =
     output instanceof Blob

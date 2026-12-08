@@ -227,6 +227,7 @@ export interface PeriodData {
       months: string[];
       fit: number[];
       fitNote: number[];
+      temporaryUnfit: number[];
       highlightNote: string;
     };
     docs: PhotoDocItem[];

@@ -16,7 +16,7 @@ export const DEFAULT_PERIODS_DATA: Record<string, PeriodData> = {
     name: "Oktober 2026",
     customLogo: "",
     cover: {
-      title: "RAPAT P2K3",
+      title: "RAPAT KOMITE K3",
       company: "PT. FOKUS JASA MITRA",
       tagline: "Mitra Alih Daya Profesional",
       periodLabel: "Periode · Oktober 2026",
@@ -26,7 +26,7 @@ export const DEFAULT_PERIODS_DATA: Record<string, PeriodData> = {
         {
           code: "01",
           title: "Tindak Lanjut PICA",
-          desc: "Corrective action atas notulensi Rapat P2K3 Periode Oktober 2026",
+          desc: "Corrective action atas notulensi Rapat Komite K3 Periode Oktober 2026",
           targetSec: "sec-1",
         },
         {
@@ -63,7 +63,7 @@ export const DEFAULT_PERIODS_DATA: Record<string, PeriodData> = {
     },
     pica: {
       subtitle:
-        "Problem Identifications & Corrective Actions terhadap hasil notulensi Rapat P2K3 Periode Oktober 2026 — memastikan seluruh temuan ditindaklanjuti hingga status closed.",
+        "Problem Identifications & Corrective Actions terhadap hasil notulensi Rapat Komite K3 Periode Oktober 2026 — memastikan seluruh temuan ditindaklanjuti hingga status closed.",
       mainNote: "Penguatan komitmen safety leadership di level pengawas.",
       items: [
         {
@@ -96,7 +96,7 @@ export const DEFAULT_PERIODS_DATA: Record<string, PeriodData> = {
         {
           category: "Kepemimpinan",
           value: "100%",
-          desc: "P2K3 bulanan & closing CAPA tercapai",
+          desc: "Komite K3 bulanan & closing CAPA tercapai",
           color: "amber",
         },
       ],
@@ -106,7 +106,7 @@ export const DEFAULT_PERIODS_DATA: Record<string, PeriodData> = {
         { name: "Induksi Karyawan Baru", pct: 0 },
         { name: "Refreshment Training Basic Safety", pct: 0 },
         { name: "Safety Management Walkthrough", pct: 100 },
-        { name: "P2K3 Bulanan", pct: 100 },
+        { name: "Komite K3 Bulanan", pct: 100 },
         { name: "General Safety Talk", pct: 0 },
         { name: "Inspeksi Kotak P3K", pct: 92 },
         { name: "Inspeksi Kepatuhan Izin Kerja (PTW)", pct: 100 },
@@ -352,8 +352,9 @@ export const DEFAULT_PERIODS_DATA: Record<string, PeriodData> = {
         months: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt"],
         fit: [145, 160, 152, 180, 165, 140, 138, 125, 110, 73],
         fitNote: [210, 240, 295, 405, 310, 275, 250, 230, 215, 202],
+        temporaryUnfit: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
         highlightNote:
-          "Oktober 2026: 73 Fit To Work & 202 Fit With Note. Puncak Fit With Note terjadi pada bulan April 2026 dengan populasi 405 pekerja.",
+          "Oktober 2026: 73 Fit To Work, 202 Fit With Note & 0 Temporary Unfit To Work. Puncak Fit With Note terjadi pada bulan April 2026 dengan populasi 405 pekerja.",
       },
       docs: [
         {
@@ -433,20 +434,7 @@ export const DEFAULT_PERIODS_DATA: Record<string, PeriodData> = {
           photo: "",
         },
       ],
-      campaigns: [
-        {
-          title: "Bahaya Listrik — Cara Kerja Aman Pekerjaan Listrik",
-          ref: "Permenaker No. 12 Tahun 2015 & SNI PUIL",
-          points:
-            "1. Matikan Aliran Listrik (De-energize) · 2. Terapkan LOTO (Lockout/Tagout) · 3. Tes Tegangan (Test Before Touch) · 4. Gunakan APD Spesialis Listrik · 5. Gunakan Peralatan Terisolasi · 6. Lingkungan Kerja Kering & Aman.",
-        },
-        {
-          title: "Cegah ISPA di Lingkungan Kerja",
-          ref: "Materi Edukasi Kesehatan Kerja PT FJM",
-          points:
-            "1. Gunakan masker/respirator sesuai standar & terpasang rapat · 2. Cuci tangan dengan sabun sebelum makan · 3. Pastikan ventilasi sirkulasi memadai · 4. Jaga daya tahan tubuh · 5. Datang ke Faskes I bila bergejala.",
-        },
-      ],
+      campaigns: [],
     },
     support: {
       rewards: [
@@ -528,7 +516,7 @@ export const DEFAULT_PERIODS_DATA: Record<string, PeriodData> = {
     name: "September 2026",
     customLogo: "",
     cover: {
-      title: "RAPAT P2K3",
+      title: "RAPAT KOMITE K3",
       company: "PT. FOKUS JASA MITRA",
       tagline: "Mitra Alih Daya Profesional",
       periodLabel: "Periode · September 2026",
@@ -538,7 +526,7 @@ export const DEFAULT_PERIODS_DATA: Record<string, PeriodData> = {
         {
           code: "01",
           title: "Tindak Lanjut PICA",
-          desc: "Corrective action atas notulensi Rapat P2K3 Periode September 2026",
+          desc: "Corrective action atas notulensi Rapat Komite K3 Periode September 2026",
           targetSec: "sec-1",
         },
         {
@@ -575,7 +563,7 @@ export const DEFAULT_PERIODS_DATA: Record<string, PeriodData> = {
     },
     pica: {
       subtitle:
-        "Problem Identifications & Corrective Actions terhadap hasil notulensi Rapat P2K3 Periode September 2026.",
+        "Problem Identifications & Corrective Actions terhadap hasil notulensi Rapat Komite K3 Periode September 2026.",
       mainNote: "Monitoring konsistensi pelaporan unsafe condition & kepatuhan APD.",
       items: [
         {
@@ -608,7 +596,7 @@ export const DEFAULT_PERIODS_DATA: Record<string, PeriodData> = {
         {
           category: "Kepemimpinan",
           value: "100%",
-          desc: "P2K3 bulanan & closing CAPA tercapai",
+          desc: "Komite K3 bulanan & closing CAPA tercapai",
           color: "amber",
         },
       ],
@@ -618,7 +606,7 @@ export const DEFAULT_PERIODS_DATA: Record<string, PeriodData> = {
         { name: "Induksi Karyawan Baru", pct: 100 },
         { name: "Refreshment Training Basic Safety", pct: 80 },
         { name: "Safety Management Walkthrough", pct: 100 },
-        { name: "P2K3 Bulanan", pct: 100 },
+        { name: "Komite K3 Bulanan", pct: 100 },
         { name: "General Safety Talk", pct: 75 },
         { name: "Inspeksi Kotak P3K", pct: 95 },
         { name: "Inspeksi Kepatuhan Izin Kerja (PTW)", pct: 100 },
@@ -810,7 +798,8 @@ export const DEFAULT_PERIODS_DATA: Record<string, PeriodData> = {
         months: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep"],
         fit: [145, 160, 152, 180, 165, 140, 138, 125, 110],
         fitNote: [210, 240, 295, 405, 310, 275, 250, 230, 215],
-        highlightNote: "September 2026: 110 Fit To Work & 215 Fit With Note.",
+        temporaryUnfit: [0, 0, 0, 0, 0, 0, 0, 0, 0],
+        highlightNote: "September 2026: 110 Fit To Work, 215 Fit With Note & 0 Temporary Unfit To Work.",
       },
       docs: [
         {
@@ -828,14 +817,7 @@ export const DEFAULT_PERIODS_DATA: Record<string, PeriodData> = {
           photo: "",
         },
       ],
-      campaigns: [
-        {
-          title: "Bahaya Listrik — Cara Kerja Aman Pekerjaan Listrik",
-          ref: "Permenaker No. 12 Tahun 2015",
-          points:
-            "Matikan aliran listrik, terapkan LOTO, tes tegangan & gunakan APD listrik.",
-        },
-      ],
+      campaigns: [],
     },
     support: {
       rewards: [

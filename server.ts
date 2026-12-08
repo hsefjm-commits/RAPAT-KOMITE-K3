@@ -478,7 +478,7 @@ async function startServer(): Promise<void> {
       if (envAllowlist.length > 0) {
         if (!envAllowlist.includes(verifiedGoogle.email)) {
           res.status(403).json({
-            error: "Akun Google ini tidak terdaftar dalam daftar akses Rapat P2K3.",
+            error: "Akun Google ini tidak terdaftar dalam daftar akses Rapat Komite K3.",
           });
           return;
         }
@@ -488,7 +488,7 @@ async function startServer(): Promise<void> {
         saveAuthStore(authStore);
       } else if (!authStore.allowedGoogleEmails.includes(verifiedGoogle.email)) {
         res.status(403).json({
-          error: "Akun Google ini belum diberi izin akses oleh admin Rapat P2K3.",
+          error: "Akun Google ini belum diberi izin akses oleh admin Rapat Komite K3.",
         });
         return;
       }
@@ -603,7 +603,7 @@ async function startServer(): Promise<void> {
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Rapat P2K3 server running on http://0.0.0.0:${PORT}`);
+    console.log(`Rapat Komite K3 server running on http://0.0.0.0:${PORT}`);
   });
 }
 
